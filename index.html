@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandra's Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+/* Concept: a paper gatefold that tells its story in order. Characters gather into a rose on the cream
+   doors, scatter, and spell the initials in gold foil. A chiffon bow ties across the doors; tapping it
+   splits the bow and slides the doors apart onto a floral "save the date" page. Cream paper with a tint
+   of gold, layered roses in ivory, champagne and soft rose, sage leaves and gold foil. */
+:root {
+  --paper: #FBF4E4;
+  --paper-2: #F3E6C8;
+  --ink: #3A2C1D;
+  --muted: #6F5D45;
+  --line: rgba(130, 95, 40, 0.28);
+  --gold: #B08432;
+  --btn-bg: #5A3B28;
+  --btn-fg: #FFF8E6;
+  --card: rgba(255, 252, 244, 0.62);
+  --fuchsia: #A9763A;
+  --door-1: #FDF7EA;
+  --door-2: #F0E0B8;
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --name: "Playfair Display", Georgia, serif;
+  --text: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #231B10; --paper-2: #2C2214; --ink: #F6EBD2; --muted: #CDBB98; --line: rgba(246, 235, 210, 0.24);
+    --gold: #E3BE72; --btn-bg: #F6EBD2; --btn-fg: #2B2012; --card: rgba(255, 255, 255, 0.07); --fuchsia: #E3BE72; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #231B10; --paper-2: #2C2214; --ink: #F6EBD2; --muted: #CDBB98; --line: rgba(246, 235, 210, 0.24);
+  --gold: #E3BE72; --btn-bg: #F6EBD2; --btn-fg: #2B2012; --card: rgba(255, 255, 255, 0.07); --fuchsia: #E3BE72; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html.locked, html.locked body { overflow: hidden; height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 300 1rem/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--fuchsia); outline-offset: 3px; border-radius: 6px; }
+.cap { font: 500 .72rem/1.5 var(--text); letter-spacing: .26em; text-transform: uppercase; }
+
+/* ---------- Intro: the gatefold ---------- */
+.intro { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: var(--door-2); }
+.intro[hidden] { display: none; }
+.reveal { position: absolute; top: 0; bottom: 0; left: 43%; width: 14%; background: linear-gradient(90deg, rgba(201,164,92,0), #E6C77D 40%, #C9A45C 60%, rgba(201,164,92,0)); opacity: 0; }
+.intro.is-open .reveal { animation: gleam 1.8s ease .9s both; }
+@keyframes gleam { 0% { opacity: 0; transform: scaleX(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: scaleX(3); } }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
+  background: linear-gradient(180deg, var(--door-1), var(--door-2)); transition: transform 1.7s cubic-bezier(.7, .02, .2, 1) 1s; }
+.door.left { left: 0; }
+.door.right { right: 0; }
+.door::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .34  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.door::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; opacity: .85; background: linear-gradient(180deg, #E9CF8F, #B8893A 50%, #E9CF8F); }
+.door.left::after { right: 0; }
+.door.right::after { left: 0; }
+.door-art { position: absolute; inset: 0; }
+.door-art svg { display: block; width: 100%; height: 100%; }
+.band { position: absolute; left: 0; right: 0; top: calc(50% - 30px); height: 60px;
+  background: linear-gradient(180deg, rgba(255,255,255,.7), #F5E6CC 25%, #EAD6B1 75%, #DCC391); box-shadow: 0 3px 8px rgba(120, 80, 40, .22); transition: opacity .7s ease .1s; }
+.band { opacity: 0; }
+.intro.bow-in .band { opacity: 1; transition-delay: .3s; }
+.intro.is-open .door.left { transform: translateX(-101%); }
+.intro.is-open .door.right { transform: translateX(101%); }
+.intro.is-open .band { opacity: 0; }
+
+#rose { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 1.1s ease; }
+.intro.is-initials #rose { opacity: 0; }
+.initials { position: absolute; left: 50%; margin: 0; transform: translate(-50%, -50%); white-space: nowrap; opacity: 0; transition: opacity 1.1s ease;
+  font: italic 700 40px/1 var(--name); letter-spacing: .02em; padding: .08em .1em;
+  background: linear-gradient(115deg, #8A5A12 0%, #E9C76E 28%, #B37C22 52%, #F1D88F 74%, #A8721D 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 4px 8px rgba(120,80,20,.18)); pointer-events: none; }
+.intro.is-initials .initials { opacity: 1; }
+.intro.is-initials .bow-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -31%); width: min(320px, 84vw); border: 0; background: none; padding: 0; cursor: pointer;
+  display: grid; justify-items: center; visibility: hidden; opacity: 0; transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color: transparent; }
+.intro.bow-in .bow-btn { visibility: visible; opacity: 1; }
+.bow-btn:disabled { cursor: default; }
+.bow-stack { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+.bow-half { position: absolute; inset: 0; filter: drop-shadow(0 10px 12px rgba(110, 70, 30, .28)); transition: transform .9s cubic-bezier(.5,0,.2,1), opacity .8s ease; }
+.bow-half svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bow-half.l { clip-path: inset(-20% 50% -20% -20%); }
+.bow-half.r { clip-path: inset(-20% -20% -20% 50%); }
+.intro.is-open .bow-half.l { transform: translateX(-70px) rotate(-10deg); opacity: 0; }
+.intro.is-open .bow-half.r { transform: translateX(70px) rotate(10deg); opacity: 0; }
+.tap { margin-top: .6rem; color: #7A6540; opacity: 0; transition: opacity 1.2s ease; }
+.intro.tap-in .tap { opacity: 1; animation: nudge 2.6s ease-in-out 1.2s infinite; }
+.intro.is-open .tap, .intro.is-open .initials { opacity: 0; transition-duration: .5s; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+/* ---------- Site ---------- */
+.pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.hero { position: relative; overflow: hidden; min-height: min(100svh, 46rem); display: grid; align-content: center; padding-block: clamp(3.5rem, 10vw, 4.5rem); padding-inline: 0; text-align: center; color: #3A2C1D;
+  --muted: #6F5D45; --line: rgba(130, 95, 40, .34); --card: rgba(255, 252, 244, .6); --ink: #3A2C1D; --btn-bg: #5A3B28; --btn-fg: #FFF8E6; --gold: #B08432; }
+.cover { position: absolute; inset: 0; background: radial-gradient(circle at 22% 14%, #FFF8E4 0, rgba(255,248,228,0) 52%), radial-gradient(circle at 85% 78%, #EBD39A 0, rgba(235,211,154,0) 55%), linear-gradient(165deg, #FBF1D8, #EBD6A2); background-size: cover; background-position: center; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,244,228,.35), rgba(251,244,228,.55)); }
+.ph-tag { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); padding: .3rem .8rem; border: 1px dashed rgba(110,80,30,.5); border-radius: 999px; color: #6F5D45; white-space: nowrap; }
+.hero .script { color: #8A6528 !important; }
+.frame { position: absolute; top: 0; bottom: 0; width: clamp(88px, 25vw, 124px); pointer-events: none; }
+.frame.l { left: 0; } .frame.r { right: 0; }
+.frame svg { display: block; width: 100%; height: 100%; }
+.hero-in { position: relative; display: grid; justify-items: center; gap: .9rem; margin-inline: auto; max-width: 34rem; padding-inline: clamp(6.2rem, 28vw, 9rem); }
+.dear { font: italic 500 1.25rem/1.3 var(--serif); color: var(--muted); }
+.names { font: 400 clamp(2.4rem, 11vw, 4.4rem)/1.04 var(--name); letter-spacing: -.01em; display: grid; justify-items: center; gap: .25rem; width: 100%; overflow-wrap: anywhere; }
+.names:focus { outline: none; }
+.amp-row { display: flex; align-items: center; gap: .7rem; width: 100%; color: var(--muted); }
+.amp-row::before, .amp-row::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.amp-row i { font: italic 400 1.5rem/1 var(--serif); }
+.script { font: italic 500 1.35rem/1.3 var(--serif); color: #8A6528; margin-top: .3rem; }
+:root[data-theme="dark"] .script { color: #E3BE72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .script { color: #E3BE72; } }
+.hero .date { margin-top: .5rem; }
+.pill { appearance: none; cursor: pointer; border: 0; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; display: inline-flex; align-items: center; gap: .6rem;
+  padding: .95rem 1.4rem; border-radius: 999px; min-height: 3rem; margin-top: 1.1rem; font: 500 .68rem/1 var(--text); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.pill.out { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.note-for-you { margin-top: 1rem; display: grid; gap: .4rem; padding: 1.1rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; width: 100%; }
+.note-for-you p { font: italic 500 1.25rem/1.4 var(--serif); }
+.note-for-you small { color: var(--muted); font-size: .85rem; }
+main { padding-bottom: 2rem; }
+.sec { position: relative; overflow: hidden; text-align: center; padding-block: clamp(3.5rem, 11vw, 5rem); }
+.sec:nth-of-type(even) { background: var(--paper-2); }
+.sec-in { position: relative; max-width: 32rem; margin-inline: auto; display: grid; justify-items: center; gap: .8rem; padding-inline: clamp(0px, 3vw, 1rem); }
+.art { width: min(160px, 46vw); height: auto; margin-bottom: .4rem; }
+.sec h2 { font: 500 clamp(2.2rem, 9.5vw, 3.1rem)/1.1 var(--serif); }
+.sec .sub { font: italic 400 1.15rem/1.4 var(--serif); color: var(--muted); }
+.sec p.body { color: var(--muted); max-width: 26rem; }
+.count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; margin-top: .8rem; }
+.count div { display: grid; gap: .3rem; padding-inline: .2rem; }
+.count div + div { border-left: 1px solid var(--line); }
+.count b { font: 400 clamp(2.1rem, 10vw, 3.1rem)/1 var(--name); font-variant-numeric: tabular-nums; }
+.count span { font: 500 .62rem/1.3 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.count-done { font: italic 500 1.6rem/1.3 var(--serif); }
+.venue-name { font: 500 1.9rem/1.15 var(--serif); }
+.mapcard { width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; position: relative; margin-top: .6rem; background: #F6EDD9; }
+.mapcard svg { width: 100%; height: 100%; display: block; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.timeline { width: 100%; display: grid; text-align: left; margin-top: .8rem; }
+.timeline li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 1rem; padding-bottom: 1.7rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: 1.3rem; top: 2.6rem; bottom: 0; width: 1px; background: var(--line); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:last-child::before { display: none; }
+.timeline .ic { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); display: grid; place-items: center; color: var(--fuchsia); }
+.timeline .ic svg { width: 1.15rem; height: 1.15rem; }
+.timeline time { font: 500 .68rem/1.5 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.timeline h3 { font: 500 1.4rem/1.2 var(--serif); margin: .1rem 0; }
+.timeline p { font: italic 400 1rem/1.4 var(--serif); color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; justify-content: center; margin-top: .6rem; }
+.swatch { display: grid; gap: .4rem; justify-items: center; font: 500 .62rem/1.3 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); max-width: 5rem; }
+.swatch i { width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--line); display: block; }
+.tag { display: inline-block; font: 500 .62rem/1.5 var(--text); letter-spacing: .14em; text-transform: uppercase; padding: .05rem .55rem; border: 1px solid var(--line); border-radius: 999px; margin-left: .5rem; vertical-align: middle; color: var(--muted); }
+.draft { margin-top: .6rem; padding: .7rem .9rem; border: 1px dashed var(--line); border-radius: 10px; font-size: .85rem; color: var(--muted); text-align: left; width: 100%; background: var(--card); }
+.events { width: 100%; display: grid; gap: 1rem; text-align: left; margin-top: .6rem; }
+.event { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
+.event .dt { display: grid; justify-items: center; align-content: start; gap: .15rem; padding-right: 1.1rem; border-right: 1px solid var(--line); min-width: 4.4rem; }
+.event .dt b { font: 400 2.8rem/1 var(--name); font-variant-numeric: tabular-nums; }
+.event .dt span { font: 500 .66rem/1.4 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.event h3 { font: 500 1.65rem/1.15 var(--serif); overflow-wrap: anywhere; }
+.event .when { font: 500 .68rem/1.6 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .35rem; }
+.event .where { margin-top: .5rem; }
+.event .where b { display: block; font: 500 1.15rem/1.3 var(--serif); }
+.event .where span { color: var(--muted); font-size: .92rem; }
+.event .pill { margin-top: .8rem; padding: .7rem 1.1rem; min-height: 2.5rem; font-size: .62rem; }
+.sec-in.wide { max-width: 36rem; }
+.gallery { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.gallery li { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: var(--ar, 1 / 1); background: var(--g); }
+.gallery li:nth-child(3n) { grid-column: span 2; --ar: 16 / 9; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery .ph-label { position: absolute; left: 0; right: 0; bottom: .6rem; text-align: center; color: rgba(60,40,28,.8); }
+.edge { position: absolute; pointer-events: none; width: 64px; height: 260px; top: 12%; }
+.edge.l { left: -14px; } .edge.r { right: -14px; }
+.edge svg { width: 100%; height: 100%; display: block; }
+.music { position: fixed; z-index: 60; right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: var(--btn-bg); color: var(--btn-fg); cursor: pointer; display: grid; place-items: center; }
+.music[hidden] { display: none; }
+.music svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Couple's link page ---------- */
+.couple { padding-block: 3rem 5rem; }
+.couple[hidden] { display: none; }
+.couple-inner { max-width: 38rem; margin-inline: auto; display: grid; gap: 1.4rem; }
+.couple h1 { font: 500 clamp(2.4rem, 10vw, 3.2rem)/1.1 var(--serif); }
+.couple .help { color: var(--muted); }
+.field { display: grid; gap: .4rem; }
+.field label { font-weight: 500; font-size: .95rem; }
+.field input, .field textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem .85rem; width: 100%; min-width: 0; }
+.field textarea { min-height: 6rem; resize: vertical; }
+.field small { color: var(--muted); }
+.btn { appearance: none; cursor: pointer; font: 500 .8rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--btn-fg); background: var(--btn-bg); border: 0; border-radius: 999px;
+  padding: 1rem 1.6rem; min-height: 3rem; justify-self: start; text-decoration: none; display: inline-flex; align-items: center; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: .6rem 1rem; min-height: 2.5rem; font-size: .7rem; }
+.links { display: grid; gap: 1rem; }
+.link-row { display: grid; gap: .6rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.link-row b { font: 500 1.4rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.link-row input { font-size: .85rem; }
+.link-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.msg { color: var(--muted); font-size: .9rem; min-height: 1.3em; }
+
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="intro" id="intro" role="dialog" aria-label="Wedding invitation">
+  <div class="reveal"></div>
+  <div class="door left" id="doorL"><div class="door-art" id="artL"></div><div class="band"></div></div>
+  <div class="door right" id="doorR"><div class="door-art" id="artR"></div><div class="band"></div></div>
+  <canvas id="rose" aria-hidden="true"></canvas>
+  <p class="initials" id="initials" aria-hidden="true"></p>
+  <button class="bow-btn" id="bowBtn" type="button" aria-label="Tap the bow to open the invitation" disabled>
+    <span class="bow-stack" id="bowStack" aria-hidden="true"></span>
+    <span class="tap cap">Tap to open</span>
+  </button>
+</div>
+
+<main id="siteWrap">
+  <header class="hero pad" id="hero">
+    <div class="cover" id="cover" aria-hidden="true"><span class="ph-tag cap" id="phTag" hidden>Add couple photo</span></div>
+    <div class="frame l" id="frameL" aria-hidden="true"></div>
+    <div class="frame r" id="frameR" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="cap" id="lead">Save the date</p>
+      <p class="dear" id="dear" hidden></p>
+      <h1 class="names" id="names" tabindex="-1"></h1>
+      <p class="script">We're getting married!</p>
+      <p class="sub" id="fullNames" style="font:italic 400 1.05rem/1.4 var(--serif);color:var(--muted)"></p>
+      <p class="cap date" id="dateCap"></p>
+      <aside class="note-for-you" id="note" hidden><p id="noteText"></p><small id="noteFrom"></small></aside>
+      <button class="pill" id="seeBtn" type="button">See the details</button>
+    </div>
+  </header>
+
+  <section class="sec pad" id="countSec" aria-labelledby="h-count">
+    <div class="sec-in">
+      <svg class="art" id="artHour" viewBox="0 0 140 160" aria-hidden="true"></svg>
+      <h2 id="h-count">To the big day</h2>
+      <div id="count" class="count" aria-label="Time until the wedding"></div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="venue" aria-labelledby="h-venue">
+    <div class="edge r" id="edgeV" aria-hidden="true"></div>
+    <div class="sec-in">
+      <svg class="art" id="artGazebo" viewBox="0 0 180 160" aria-hidden="true"></svg>
+      <h2 id="h-venue">The Venue</h2>
+      <p class="sub">Where we'll celebrate our love</p>
+      <p class="venue-name" id="venueName"></p>
+      <p class="cap" id="venueCity" style="color:var(--muted)"></p>
+      <p class="cap" id="venueTime" style="color:var(--muted)"></p>
+      <div class="mapcard" id="mapcard" aria-hidden="true"></div>
+      <div class="btn-row">
+        <a class="pill out" id="mapLink" target="_blank" rel="noopener">Open in maps</a>
+        <a class="pill out" id="calLink" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="schedule" aria-labelledby="h-sched">
+    <div class="edge l" id="edgeS" aria-hidden="true"></div>
+    <div class="sec-in">
+      <h2 id="h-sched">Events</h2>
+      <p class="sub">Join us as we celebrate</p>
+      <ul class="events" id="events"></ul>
+    </div>
+  </section>
+
+  <section class="sec pad" id="gallery" aria-labelledby="h-gal">
+    <div class="sec-in wide">
+      <h2 id="h-gal">Gallery</h2>
+      <p class="sub">A few of our favourite moments</p>
+      <ul class="gallery" id="galleryList"></ul>
+    </div>
+  </section>
+
+  <section class="sec pad" id="dress" aria-labelledby="h-dress">
+    <div class="edge r" id="edgeD" aria-hidden="true"></div>
+    <div class="sec-in">
+      <svg class="art" id="artOutfit" viewBox="0 0 180 160" aria-hidden="true"></svg>
+      <h2 id="h-dress">Dress Code</h2>
+      <p class="sub">Elegant and joyful</p>
+      <p class="body" id="dressLine"></p>
+      <ul class="swatches" id="swatches"></ul>
+    </div>
+  </section>
+
+</main>
+
+<section class="couple pad" id="couple" hidden>
+  <div class="couple-inner">
+    <h1>Guest invitation links</h1>
+    <p class="help">Type a guest's name and, if you like, a short personal note. You get a link that greets them by name and shows the note only to them. Send each guest their own link.</p>
+    <div class="field">
+      <label for="baseUrl">Invitation page address</label>
+      <input id="baseUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste the invitation page address here">
+      <small>Paste the address of this invitation page once. This browser remembers it.</small>
+    </div>
+    <div class="field">
+      <label for="guestName">Guest name</label>
+      <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="Ada &amp; Chidi Okafor">
+    </div>
+    <div class="field">
+      <label for="guestNote">Personal note (optional)</label>
+      <textarea id="guestNote" maxlength="160" placeholder="We are so happy you will be there with us."></textarea>
+      <small id="noteCount">160 characters left</small>
+    </div>
+    <button class="btn" id="makeLink" type="button">Create link</button>
+    <p class="msg" id="coupleMsg" role="status"></p>
+    <div class="links" id="linkList"></div>
+  </div>
+</section>
+
+<button class="music" id="music" type="button" aria-label="Play music" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="musicWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== Settings: change the wedding details here ===== */
+  var CONFIG = {
+    bride: "Sandra",
+    partner: "Paschal",
+    brideFull: "Sandra Nchekwube Ikemefuna",
+    groomFull: "Paschal Nzubechi Okeke",
+    initials: "",                             /* leave empty to use the first letter of each name */
+    dateISO: "2027-03-20T11:00:00+01:00",     /* ceremony start, Nigerian time */
+    dateLabel: "March 20, 2027",
+    city: "New Owerri (World Bank Estate), Owerri, Imo State, Nigeria",
+    venue: "St. Anthony Mary Claret Catholic Church",
+    mapQuery: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria",
+    timeLabel: "11:00 AM",
+    coverPhoto: "",                           /* address of the couple's cover photo; leave empty for the placeholder */
+    gallery: [],                              /* list of photo addresses, e.g. ["a.jpg", "b.jpg"]; leave empty for placeholders */
+    events: [
+      { h: "Wedding ceremony", t: "11:00 AM", venue: "St. Anthony Mary Claret Catholic Church", addr: "No. 1 Christian Ihedoro Street, Area A, New Owerri (World Bank Estate), Owerri, Imo State", map: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria" },
+      { h: "Reception", t: "3:00 PM", venue: "GLO-RAN Hotel and Event Place", addr: "Plot H/1, Industrial Layout, by SUBEB Junction, off Port Harcourt Road, New Owerri, Owerri, Imo State", map: "GLO-RAN Hotel and Event Place, Plot H/1 Industrial Layout, SUBEB Junction, Port Harcourt Road, New Owerri, Owerri, Imo State, Nigeria" }
+    ],
+    dressLine: "The colours of the day are mint green, baby pink, baby blue, coffee brown and white. Please dress in these shades.",
+    colours: [
+      { n: "Mint green", c: "#BFE3CF" },
+      { n: "Baby pink", c: "#F6CAD6" },
+      { n: "Baby blue", c: "#BEDCF2" },
+      { n: "Coffee brown", c: "#6B4630" },
+      { n: "White", c: "#FFFFFF" }
+    ],
+    music: "",                                /* web address or file of an MP3; leave empty for no music */
+    inviteUrl: "",                            /* leave empty: the guest-link page fills in this page's own address */
+    draftNotes: false                         /* set to false to hide the dashed draft notes */
+  };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var root = document.documentElement;
+  var reduce = false; /* the opening always plays in full */
+  var enc = new TextEncoder(), dec = new TextDecoder();
+
+  function toHex(s) { return Array.prototype.map.call(enc.encode(s), function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
+  function fromHex(h) {
+    var a = new Uint8Array(h.length / 2);
+    for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
+    return dec.decode(a);
+  }
+  function parseGuest(hash) {
+    var m = /^g([0-9a-f]+)$/.exec(hash || "");
+    if (!m || m[1].length % 2) return null;
+    try {
+      var parts = fromHex(m[1]).split("\n");
+      var n = (parts[0] || "").slice(0, 60).trim(), t = (parts[1] || "").slice(0, 200).trim();
+      return n || t ? { name: n, note: t } : null;
+    } catch (e) { return null; }
+  }
+  var hash = location.hash.replace(/^#/, "");
+  var isCouple = hash === "couple";
+  var guest = parseGuest(hash);
+  var coupleNames = CONFIG.bride + " & " + CONFIG.partner;
+  var initials = (CONFIG.initials || (CONFIG.bride.charAt(0) + " & " + CONFIG.partner.charAt(0))).toUpperCase();
+
+  /* ===== Hand-drawn roses, made from code ===== */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var PALS = ["ivory", "champagne", "blush", "dusty"];
+  var PAL_EDGE = { ivory: "rgba(150,105,45,.55)", champagne: "rgba(140,95,35,.6)", blush: "rgba(140,70,75,.5)", dusty: "rgba(120,45,58,.55)" };
+  var LEAF_EDGE = "#41562F", GOLD = "#C9A45C";
+  function n1(v) { return Math.round(v * 10) / 10; }
+  function pick(r, a) { return a[Math.floor(r() * a.length)]; }
+  function gradDef(id, c) {
+    return '<linearGradient id="g-' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>';
+  }
+  function globalDefs() {
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+      gradDef("ivory", ["#DDBF7E", "#F3E3BE", "#FFFBF1"]) + gradDef("champagne", ["#C99A4A", "#EBCB8A", "#F8E7BE"]) +
+      gradDef("blush", ["#C98487", "#EBB2AE", "#F9DAD3"]) + gradDef("dusty", ["#A9565F", "#CE7E86", "#E9AEB0"]) +
+      gradDef("leaf", ["#56703E", "#8DA06B", "#B2C192"]) + "</defs></svg>";
+  }
+  function leaf(x, y, ang, len, wid) {
+    return '<g transform="translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(ang) + ')"><path d="M0 0Q' + n1(len * .5) + ' ' + n1(-wid) + ' ' + n1(len) + ' 0Q' + n1(len * .5) + ' ' + n1(wid) + ' 0 0Z" fill="url(#g-leaf)" stroke="' + LEAF_EDGE + '" stroke-opacity=".7" stroke-width=".6"/><path d="M0 0L' + n1(len * .88) + ' 0" stroke="' + GOLD + '" stroke-opacity=".75" stroke-width=".6"/></g>';
+  }
+  function petal(r, j) {
+    var w1 = -r * (.5 + j * .12), w2 = r * (.5 + j * .12);
+    return "M0 0C" + n1(r * .22) + " " + n1(w1 * 1.1) + " " + n1(r * .95) + " " + n1(w1) + " " + n1(r) + " " + n1(-r * .04) + "C" + n1(r * 1.02) + " " + n1(w2 * .75) + " " + n1(r * .3) + " " + n1(w2 * 1.1) + " 0 0Z";
+  }
+  function rose(x, y, r, pal, rand) {
+    rand = rand || rng(Math.floor(x * 31 + y * 17 + r * 5));
+    pal = pal || PALS[Math.floor(rand() * PALS.length)];
+    var e = PAL_EDGE[pal], s = "";
+    [[6, 1, 0], [5, .78, .5], [4, .55, .2], [3, .34, .9]].forEach(function (L) {
+      for (var i = 0; i < L[0]; i++) {
+        var a = (i + L[2]) * 6.2832 / L[0] + rand() * .35;
+        s += '<path transform="translate(' + n1(x) + " " + n1(y) + ") rotate(" + n1(a * 57.3) + ')" d="' + petal(r * L[1], rand()) + '" fill="url(#g-' + pal + ')" stroke="' + e + '" stroke-width=".7" stroke-linejoin="round"/>';
+      }
+    });
+    var d = "M" + n1(x) + " " + n1(y);
+    for (var t = 0.4; t < 9; t += 0.5) d += "L" + n1(x + Math.cos(t * 1.35) * r * 0.03 * t) + " " + n1(y + Math.sin(t * 1.35) * r * 0.03 * t);
+    s += '<path d="' + d + '" fill="none" stroke="' + e + '" stroke-width=".9" stroke-linecap="round"/>';
+    s += '<ellipse cx="' + n1(x - r * .35) + '" cy="' + n1(y - r * .45) + '" rx="' + n1(r * .26) + '" ry="' + n1(r * .1) + '" transform="rotate(-30 ' + n1(x - r * .35) + " " + n1(y - r * .45) + ')" fill="#fff" fill-opacity=".3"/>';
+    return s;
+  }
+  function bud(x, y, r, deg, pal) {
+    pal = pal || "blush"; var e = PAL_EDGE[pal];
+    return '<g transform="translate(' + n1(x) + " " + n1(y) + ") rotate(" + n1(deg) + ')">' + leaf(0, 0, -62, r * 2.2, r * .6) + leaf(0, 0, -118, r * 2.2, r * .6) +
+      '<path d="M0 0C' + n1(-r * .8) + " " + n1(-r * .2) + " " + n1(-r * .7) + " " + n1(-r * 1.6) + " 0 " + n1(-r * 2) + "C" + n1(r * .7) + " " + n1(-r * 1.6) + " " + n1(r * .8) + " " + n1(-r * .2) + ' 0 0Z" fill="url(#g-' + pal + ')" stroke="' + e + '" stroke-width=".6"/>' +
+      '<path d="M' + n1(-r * .45) + " " + n1(-r * .6) + "Q0 " + n1(-r * 1.05) + " " + n1(r * .45) + " " + n1(-r * .6) + "M0 " + n1(-r * .4) + "Q" + n1(r * .2) + " " + n1(-r * 1.1) + " 0 " + n1(-r * 1.8) + '" fill="none" stroke="' + e + '" stroke-width=".6"/></g>';
+  }
+  function pearls(x, y, spread, n, r) {
+    var s = "";
+    for (var i = 0; i < n; i++) s += '<circle cx="' + n1(x + (r() - .5) * spread) + '" cy="' + n1(y + (r() - .5) * spread) + '" r="' + n1(.9 + r() * 1.1) + '" fill="' + GOLD + '"/>';
+    return s;
+  }
+  function sprig(x, y, len, ang, rand, buds) {
+    var ca = Math.cos(ang), sa = Math.sin(ang), ex = x + ca * len, ey = y + sa * len;
+    var qx = x + ca * len * .5 - sa * len * .14, qy = y + sa * len * .5 + ca * len * .14;
+    var s = '<path d="M' + n1(x) + " " + n1(y) + "Q" + n1(qx) + " " + n1(qy) + " " + n1(ex) + " " + n1(ey) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.1" stroke-linecap="round"/>';
+    var n = Math.max(3, Math.round(len / 24));
+    for (var i = 1; i <= n; i++) {
+      var t = i / (n + 1), mt = 1 - t, side = i % 2 ? 1 : -1;
+      var px = mt * mt * x + 2 * mt * t * qx + t * t * ex, py = mt * mt * y + 2 * mt * t * qy + t * t * ey;
+      s += leaf(px, py, ang * 57.3 + side * 52, 11 + rand() * 6, 3);
+      if (buds && i % 2 === 0) s += bud(px, py, 2.8 + rand() * 1.4, ang * 57.3 + 90 + side * 38, pick(rand, PALS));
+    }
+    return s + bud(ex, ey, 3.6, ang * 57.3 + 90, pick(rand, PALS));
+  }
+  function blossom(x, y, r) { return rose(x, y, r * 1.6); }
+  function daisy(x, y, r) { return rose(x, y, r * 1.2); }
+  function leafRing(cx, cy, R, n, r) {
+    var s = "";
+    for (var i = 0; i < n; i++) s += leaf(cx, cy, r() * 360, R * (.9 + r() * .8), R * .2);
+    return s;
+  }
+
+  function doorArt(side, w, h, seed) {
+    var r = rng(seed), s = "", i;
+    function R(fx, fy, fr, pal) { s += rose(w * fx, h * fy, w * fr, pal, r); }
+    if (side === "L") {
+      s += leafRing(w * .2, h * .095, w * .3, 12, r) + leafRing(w * .38, h * .05, w * .2, 6, r);
+      s += sprig(w * .56, 0, h * .2, 1.62, r, true) + sprig(w * .8, 0, h * .15, 1.5, r, true) + sprig(w * .03, h * .22, h * .15, 1.56, r, true);
+      R(.2, .092, .21, "ivory"); R(.44, .05, .13, "blush"); R(.07, .2, .13, "champagne"); R(.32, .19, .1, "dusty");
+      for (i = 0; i < 3; i++) s += bud(w * (.52 + i * .12), h * (.12 + r() * .05), 5 + r() * 2, 60 + r() * 60, pick(r, PALS));
+      s += pearls(w * .22, h * .1, w * .55, 14, r);
+      s += leafRing(w * .2, h * .94, w * .26, 10, r) + leafRing(w * .04, h * .985, w * .18, 5, r);
+      s += sprig(w * .05, h, h * .2, -1.5, r, true);
+      R(.2, .935, .13, "champagne"); R(.42, .968, .1, "ivory"); R(.06, .99, .09, "blush");
+      s += pearls(w * .3, h * .955, w * .5, 10, r);
+    } else {
+      s += leafRing(w * .86, h * .06, w * .24, 10, r);
+      [[.18, .2], [.4, .15], [.62, .19]].forEach(function (p) { s += sprig(w * p[0], 0, h * p[1], 1.56 + (r() - .5) * .15, r, true); });
+      R(.88, .055, .15, "ivory"); R(.68, .03, .1, "champagne"); R(.97, .17, .09, "blush");
+      for (i = 0; i < 3; i++) s += bud(w * (.5 + i * .12), h * (.11 + r() * .05), 5 + r() * 2, 100 + r() * 60, pick(r, PALS));
+      s += pearls(w * .85, h * .07, w * .4, 12, r);
+      s += leafRing(w * .8, h * .945, w * .24, 10, r) + leafRing(w * .96, h * .985, w * .18, 5, r);
+      s += sprig(w * .95, h, h * .22, -1.64, r, true);
+      R(.8, .935, .14, "ivory"); R(.6, .968, .1, "dusty"); R(.94, .9, .09, "champagne");
+      s += pearls(w * .7, h * .955, w * .5, 10, r);
+    }
+    return '<svg viewBox="0 0 ' + n1(w) + " " + n1(h) + '" preserveAspectRatio="none" aria-hidden="true">' + s + "</svg>";
+  }
+
+  function roseStrip(w, h, side, seed) {
+    var r = rng(seed), s = "", y = 12, k = 0, cx = side === "L" ? w * .3 : w * .7;
+    while (y < h + 20) {
+      var rr = 15 + r() * 14, x = cx + (r() - .5) * w * .4 + Math.sin(y / 70) * w * .08;
+      s += leafRing(x, y, rr * 1.1, 5, r);
+      s += rose(x, y, rr, PALS[k % 4], r);
+      if (r() > .5) s += bud(x + (side === "L" ? 1 : -1) * rr, y + rr * .5, 4 + r() * 2, 70 + r() * 80, pick(r, PALS));
+      if (r() > .6) s += pearls(x, y, rr * 2.4, 6, r);
+      y += rr * 1.5 + r() * 18; k++;
+    }
+    return '<svg viewBox="0 0 ' + n1(w) + " " + n1(h) + '" aria-hidden="true">' + s + "</svg>";
+  }
+  function edgeSpray(w, h, seed, side) {
+    var r = rng(seed), x = side === "r" ? w * .75 : w * .25;
+    return '<svg viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' + sprig(x, 0, h * .85, 1.57, r, true) + rose(x, h * .3, 10, "blush", r) + "</svg>";
+  }
+  function bloomRow(w, h) {
+    var r = rng(41), s = "", x, k = 0;
+    for (x = 20; x < w + 40; x += 62) {
+      s += leafRing(x, h - 14, 22, 5, r) + rose(x, h - 16, 13 + r() * 6, PALS[k % 4], r);
+      s += bud(x + 30, h - 6, 4 + r() * 2, 60 + r() * 60, pick(r, PALS)); k++;
+    }
+    return '<svg viewBox="0 0 ' + n1(w) + " " + h + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + s + "</svg>";
+  }
+
+  /* Bow: cream chiffon */
+  var BOW_SVG = '<svg viewBox="0 0 300 300" aria-hidden="true"><defs>' +
+    '<linearGradient id="chif" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset=".5" stop-color="#F6E7CC"/><stop offset="1" stop-color="#E8D2AA"/></linearGradient>' +
+    '<linearGradient id="chif2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EA"/><stop offset=".6" stop-color="#F1DDBB"/><stop offset="1" stop-color="#DFC594"/></linearGradient></defs>' +
+    '<path d="M146 98 C 120 160, 96 230, 66 292 C 90 280, 112 286, 132 270 C 140 220, 146 160, 152 104Z" fill="url(#chif2)" stroke="#D2B681" stroke-width="1"/>' +
+    '<path d="M154 98 C 180 160, 204 230, 234 292 C 210 280, 188 286, 168 270 C 160 220, 154 160, 148 104Z" fill="url(#chif2)" stroke="#D2B681" stroke-width="1"/>' +
+    '<path d="M150 90 C 110 20, 22 30, 14 86 C 8 140, 96 150, 150 96Z" fill="url(#chif)" stroke="#D2B681" stroke-width="1"/>' +
+    '<path d="M150 90 C 190 20, 278 30, 286 86 C 292 140, 204 150, 150 96Z" fill="url(#chif)" stroke="#D2B681" stroke-width="1"/>' +
+    '<path d="M138 86 C 100 52, 52 52, 30 82 M138 100 C 96 112, 56 108, 36 94" fill="none" stroke="#C9A972" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>' +
+    '<path d="M162 86 C 200 52, 248 52, 270 82 M162 100 C 204 112, 244 108, 264 94" fill="none" stroke="#C9A972" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>' +
+    '<path d="M132 250 C 124 210, 118 180, 124 140 M168 250 C 176 210, 182 180, 176 140" fill="none" stroke="#C9A972" stroke-opacity=".4" stroke-width="1.2"/>' +
+    '<ellipse cx="150" cy="96" rx="19" ry="23" fill="url(#chif)" stroke="#CDAE76" stroke-width="1.2"/><path d="M138 84 C 146 92, 154 92, 162 84 M137 100 C 146 108, 154 108, 163 100" fill="none" stroke="#C9A972" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+  /* Illustrations (drawn by code, original) */
+  function fillIllustrations() {
+    $("#artHour").innerHTML = '<rect x="30" y="14" width="80" height="9" rx="4" fill="#C9A45C"/><rect x="30" y="118" width="80" height="9" rx="4" fill="#C9A45C"/>' +
+      '<path d="M38 23 L102 23 C102 56 80 62 70 72 C 80 82 102 90 102 118 L38 118 C 38 90 60 82 70 72 C 60 62 38 56 38 23Z" fill="#FFFBF1" stroke="#C9A45C" stroke-width="2"/>' +
+      '<path d="M48 30 L92 30 C 90 46 78 54 70 62 C 62 54 50 46 48 30Z" fill="#E8CB86" opacity=".6"/><path d="M70 76 C 80 90 94 96 98 114 L42 114 C 46 96 60 90 70 76Z" fill="#E3C27A" opacity=".9"/>' +
+      '<line x1="34" y1="23" x2="34" y2="118" stroke="#C9A45C" stroke-width="3"/><line x1="106" y1="23" x2="106" y2="118" stroke="#C9A45C" stroke-width="3"/>' +
+      leaf(104, 130, -160, 26, 7) + leaf(38, 130, -20, 26, 7) + rose(72, 134, 15, "blush") + rose(100, 137, 7, "ivory") + rose(42, 137, 7, "champagne");
+    $("#artGazebo").innerHTML = '<ellipse cx="90" cy="146" rx="70" ry="8" fill="#E9DAB6"/><rect x="40" y="70" width="5" height="76" fill="#FBF3E1" stroke="#C9A45C"/><rect x="135" y="70" width="5" height="76" fill="#FBF3E1" stroke="#C9A45C"/><rect x="82" y="64" width="5" height="82" fill="#FBF3E1" stroke="#C9A45C"/><rect x="93" y="64" width="5" height="82" fill="#FBF3E1" stroke="#C9A45C"/>' +
+      '<path d="M26 74 Q 90 -6 154 74 Z" fill="#E3C27A" stroke="#A97F2E" stroke-width="1.5"/><path d="M40 70 Q 90 6 140 70" fill="none" stroke="#FFF7E0" stroke-width="2"/><circle cx="90" cy="14" r="4" fill="#A97F2E"/>' +
+      '<path d="M45 74 Q 90 112 135 74" fill="none" stroke="#C9A45C" stroke-width="1.5"/>' +
+      leaf(44, 100, 20, 18, 5) + leaf(136, 104, 160, 18, 5) + leaf(90, 140, -90, 20, 5) + rose(48, 118, 11, "ivory") + rose(134, 122, 11, "blush") + rose(90, 100, 6, "champagne") + rose(34, 140, 8, "dusty") + rose(148, 142, 8, "ivory");
+    $("#artOutfit").innerHTML = '<path d="M60 22 q 0 -12 12 -12 q 12 0 12 10" fill="none" stroke="#C9A45C" stroke-width="2"/><path d="M26 34 L72 22 L118 34" fill="none" stroke="#C9A45C" stroke-width="2"/>' +
+      '<path d="M50 38 C 56 60, 52 66, 46 74 C 36 100, 24 126, 18 148 L 82 148 C 76 126, 66 100, 62 74 C 58 66, 56 60, 62 38 Z" fill="#E4B7B6" stroke="#A8646C" stroke-width="1.5"/><path d="M50 38 L56 52 L62 38" fill="none" stroke="#A8646C" stroke-width="1.2"/><path d="M46 74 Q 54 80 62 74" fill="none" stroke="#A8646C" stroke-width="1.2"/>' +
+      '<path d="M102 26 L168 26 L172 38 L176 150 L98 150 L98 38 Z" fill="#8A6347" stroke="#5A3B28" stroke-width="1.5"/><path d="M137 26 L137 150 M102 26 L124 74 L137 150 M172 26 L150 74 L137 150" fill="none" stroke="#5A3B28" stroke-width="1.2"/><circle cx="130" cy="102" r="2.6" fill="#C9A45C"/><circle cx="130" cy="122" r="2.6" fill="#C9A45C"/>' +
+      rose(100, 140, 8, "ivory") + leaf(96, 148, 200, 16, 4);
+    var mp = '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#F6EDD9"/><path d="M0 150 C 80 120, 140 190, 320 130 L320 200 L0 200Z" fill="#D6E2E4"/>' +
+      '<path d="M-10 60 L330 40 M60 -10 L90 210 M180 -10 L230 210 M-10 110 L330 90" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-10 60 L330 40 M60 -10 L90 210 M180 -10 L230 210 M-10 110 L330 90" stroke="#E0D3B4" stroke-width="1.5" fill="none"/>' +
+      '<g transform="translate(160 78)"><path d="M0 40 C -22 12, -20 -14, 0 -16 C 20 -14, 22 12, 0 40Z" fill="#B04A5A" stroke="#7A2E3B" stroke-width="2"/><circle cx="0" cy="-2" r="7" fill="#FFF8E8"/></g></svg>';
+    $("#mapcard").innerHTML = mp;
+    $("#bowStack").innerHTML = '<span class="bow-half l">' + BOW_SVG + '</span><span class="bow-half r">' + BOW_SVG.replace(/id="chif2?"/g, function (m) { return m.replace('"', '"b'); }).replace(/url\(#chif(2?)\)/g, "url(#bchif$1)") + "</span>";
+  }
+  function drawArt() {
+    var W = innerWidth, H = innerHeight;
+    $("#artL").innerHTML = doorArt("L", W / 2, H, 11);
+    $("#artR").innerHTML = doorArt("R", W / 2, H, 23);
+    [["#frameL", "L", 5], ["#frameR", "R", 9]].forEach(function (p) {
+      var el = $(p[0]), w = el.offsetWidth || 90, h = Math.max(400, el.offsetHeight || 700);
+      el.innerHTML = roseStrip(w, h, p[1], p[2]);
+    });
+    [["#edgeV", "r", 3], ["#edgeS", "l", 4], ["#edgeD", "r", 5]].forEach(function (p) { $(p[0]).innerHTML = edgeSpray(64, 260, p[2], p[1]); });
+  }
+
+  /* ===== Fill the page ===== */
+  var PHOTO_BG = ["linear-gradient(150deg,#E4F3EA,#BFE3CF)", "linear-gradient(150deg,#FBE3EA,#F6CAD6)", "linear-gradient(150deg,#E3F0FA,#BEDCF2)", "linear-gradient(150deg,#FFFFFF,#F6CAD6)", "linear-gradient(150deg,#C79A7B,#6B4630)", "linear-gradient(150deg,#E4F3EA,#BEDCF2)"];
+  function fill() {
+    $("#names").innerHTML = "";
+    var a = document.createElement("span"); a.textContent = CONFIG.bride;
+    var m = document.createElement("span"); m.className = "amp-row"; m.innerHTML = "<i>&amp;</i>";
+    var b = document.createElement("span"); b.textContent = CONFIG.partner;
+    $("#names").appendChild(a); $("#names").appendChild(m); $("#names").appendChild(b);
+    $("#fullNames").textContent = CONFIG.brideFull + " & " + CONFIG.groomFull;
+    $("#dateCap").textContent = CONFIG.dateLabel;
+    $("#venueName").textContent = CONFIG.venue;
+    $("#venueCity").textContent = CONFIG.city;
+    $("#venueTime").textContent = CONFIG.dateLabel + " at " + CONFIG.timeLabel;
+    $("#mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery);
+    var d0 = new Date(CONFIG.dateISO), d1 = new Date(d0.getTime() + 8 * 36e5);
+    function ics(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); }
+    $("#calLink").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Wedding of " + coupleNames) + "&dates=" + ics(d0) + "/" + ics(d1) + "&location=" + encodeURIComponent(CONFIG.venue + ", " + CONFIG.city) + "&details=" + encodeURIComponent("Ceremony: " + CONFIG.events[0].venue + ", " + CONFIG.events[0].t + ". Reception: " + CONFIG.events[1].venue + ", " + CONFIG.events[1].t + ". Colours of the day: mint green, baby pink, baby blue, coffee brown and white.");
+    $("#dressLine").textContent = CONFIG.dressLine;
+
+    var ed = new Date(CONFIG.dateISO), tz = { timeZone: "Africa/Lagos" };
+    var dayNum = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, day: "numeric" });
+    var monTxt = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, month: "short" });
+    var wkTxt = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, weekday: "long" });
+    var evs = $("#events");
+    CONFIG.events.forEach(function (e) {
+      var li = document.createElement("li"); li.className = "event";
+      var dt = document.createElement("div"); dt.className = "dt";
+      var b = document.createElement("b"); b.textContent = dayNum;
+      var m = document.createElement("span"); m.textContent = monTxt;
+      dt.appendChild(b); dt.appendChild(m);
+      var body = document.createElement("div");
+      var h = document.createElement("h3"); h.textContent = e.h;
+      var w = document.createElement("p"); w.className = "when"; w.textContent = wkTxt + " · " + e.t;
+      var wh = document.createElement("p"); wh.className = "where";
+      var vb = document.createElement("b"); vb.textContent = e.venue;
+      var va = document.createElement("span"); va.textContent = e.addr;
+      wh.appendChild(vb); wh.appendChild(va);
+      var a = document.createElement("a"); a.className = "pill out"; a.textContent = "Open in maps"; a.target = "_blank"; a.rel = "noopener";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.map || CONFIG.mapQuery);
+      body.appendChild(h); body.appendChild(w); body.appendChild(wh); body.appendChild(a);
+      li.appendChild(dt); li.appendChild(body); evs.appendChild(li);
+    });
+    var gl = $("#galleryList"), gn = CONFIG.gallery.length ? CONFIG.gallery.length : 6;
+    for (var gi = 0; gi < gn; gi++) {
+      var gli = document.createElement("li");
+      if (CONFIG.gallery.length) { var im = document.createElement("img"); im.src = CONFIG.gallery[gi]; im.alt = "Photo of the couple"; im.loading = "lazy"; gli.appendChild(im); }
+      else { gli.style.setProperty("--g", PHOTO_BG[gi % PHOTO_BG.length]); var lb = document.createElement("span"); lb.className = "ph-label cap"; lb.textContent = "Photo"; gli.appendChild(lb); }
+      gl.appendChild(gli);
+    }
+    if (CONFIG.coverPhoto) $("#cover").style.background = "url(" + JSON.stringify(CONFIG.coverPhoto) + ") center / cover no-repeat";
+    else if (CONFIG.draftNotes) $("#phTag").hidden = false;
+    var sw = $("#swatches");
+    CONFIG.colours.forEach(function (c) {
+      var li = document.createElement("li"); li.className = "swatch";
+      var i = document.createElement("i"); i.style.background = c.c;
+      var s = document.createElement("span"); s.textContent = c.n;
+      li.appendChild(i); li.appendChild(s); sw.appendChild(li);
+    });
+    if (guest && guest.name) { $("#dear").hidden = false; $("#dear").textContent = "Dear " + guest.name + ","; }
+    if (guest && guest.note) {
+      $("#note").hidden = false;
+      $("#noteText").textContent = guest.note;
+      $("#noteFrom").textContent = "With love, " + CONFIG.bride + " & " + CONFIG.partner;
+    }
+  }
+
+  /* ===== Countdown ===== */
+  var target = new Date(CONFIG.dateISO).getTime();
+  function tick() {
+    var box = $("#count"), d = target - Date.now();
+    if (d <= 0) {
+      var same = new Date().toDateString() === new Date(target).toDateString();
+      box.className = "count-done";
+      box.textContent = same ? "Today is the day." : "Thank you for celebrating with us.";
+      return;
+    }
+    var vals = [Math.floor(d / 864e5), Math.floor(d % 864e5 / 36e5), Math.floor(d % 36e5 / 6e4), Math.floor(d % 6e4 / 1e3)];
+    var names = ["Days", "Hours", "Minutes", "Seconds"];
+    if (!box.firstChild || box.className !== "count") {
+      box.className = "count"; box.innerHTML = "";
+      names.forEach(function (n) {
+        var c = document.createElement("div"); c.appendChild(document.createElement("b")); var s = document.createElement("span"); s.textContent = n; c.appendChild(s); box.appendChild(c);
+      });
+    }
+    var bs = box.querySelectorAll("b");
+    vals.forEach(function (v, i) { bs[i].textContent = i === 0 ? String(v) : String(v).padStart(2, "0"); });
+  }
+
+  /* ===== Characters: rose, then scatter, then initials ===== */
+  var cv = $("#rose"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, dpr = 1, parts = [], t0 = 0, raf = 0, geo = null, finished = false;
+  var GLYPHS = ".:-=+*o0#@";
+  var T = { scatter: 5.6, form: 6.6, done: 9.8 };
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function mixA(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  function rgb(c) { return "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function sampleRose(S, step) {
+    var c = document.createElement("canvas"); c.width = c.height = S;
+    var g = c.getContext("2d", { willReadFrequently: true });
+    function shade(L, leafy) { return leafy ? "rgb(0," + L + ",255)" : "rgb(255," + L + ",0)"; }
+    function gold(L) { return "rgb(200," + L + ",0)"; }
+    g.lineCap = "round"; g.lineJoin = "round";
+    g.strokeStyle = shade(150, true); g.lineWidth = S * 0.024;
+    g.beginPath(); g.moveTo(S * 0.5, S * 0.6); g.bezierCurveTo(S * 0.46, S * 0.74, S * 0.56, S * 0.86, S * 0.5, S * 0.99); g.stroke();
+    function lf(x, y, ang, len, wid) {
+      g.save(); g.translate(x, y); g.rotate(ang);
+      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * 0.5, -wid, len, 0); g.quadraticCurveTo(len * 0.5, wid, 0, 0);
+      g.fillStyle = shade(110, true); g.fill(); g.strokeStyle = shade(235, true); g.lineWidth = 2; g.stroke();
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(len * 0.85, 0); g.lineWidth = 1.5; g.stroke(); g.restore();
+    }
+    lf(S * 0.51, S * 0.84, -0.35, S * 0.27, S * 0.075);
+    lf(S * 0.49, S * 0.78, Math.PI + 0.35, S * 0.25, S * 0.07);
+    var cx = S * 0.5, cy = S * 0.36, R = S * 0.34;
+    function petals(n, rot, r, fillL, edgeL) {
+      for (var i = 0; i < n; i++) {
+        g.save(); g.translate(cx, cy); g.rotate(rot + i * 2 * Math.PI / n);
+        g.beginPath(); g.moveTo(0, 0);
+        g.bezierCurveTo(r * 0.3, -r * 0.64, r * 1.05, -r * 0.5, r * 0.98, 0);
+        g.bezierCurveTo(r * 1.05, r * 0.5, r * 0.3, r * 0.64, 0, 0);
+        g.fillStyle = shade(fillL); g.fill(); g.strokeStyle = gold(edgeL); g.lineWidth = S * 0.012; g.stroke(); g.restore();
+      }
+    }
+    petals(6, -Math.PI / 2, R, 70, 200);
+    petals(5, -Math.PI / 2 + Math.PI / 6, R * 0.8, 115, 215);
+    petals(4, -Math.PI / 2 + 0.3, R * 0.58, 165, 230);
+    petals(3, -Math.PI / 2 + 0.9, R * 0.36, 210, 245);
+    g.strokeStyle = gold(250); g.lineWidth = S * 0.01; g.beginPath();
+    for (var t = 0; t <= 3.4 * Math.PI; t += 0.15) { var rr = R * 0.24 * t / (3.4 * Math.PI); var x = cx + Math.cos(t * 1.2) * rr, y = cy + Math.sin(t * 1.2) * rr; t === 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke();
+    var d = g.getImageData(0, 0, S, S).data, pts = [];
+    for (var yy = 0; yy < S; yy += step) for (var xx = 0; xx < S; xx += step) {
+      var i = (yy * S + xx) * 4; if (d[i + 3] < 90) continue;
+      pts.push({ x: xx, y: yy, L: d[i + 1] / 255, leaf: d[i + 2] > 200, edge: d[i] < 230 && d[i + 2] < 100 });
+    }
+    return { pts: pts, cx: cx, cy: cy, R: R };
+  }
+
+  function sampleInitials(step, yc) {
+    var c = document.createElement("canvas"); c.width = Math.floor(W); c.height = Math.floor(H);
+    var g = c.getContext("2d", { willReadFrequently: true });
+    var fs = Math.min(W * 0.3, H * 0.2);
+    function font() { g.font = "italic 700 " + fs + 'px "Playfair Display", Georgia, serif'; }
+    font(); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    var tw = g.measureText(initials).width;
+    if (tw > W * 0.86) { fs *= W * 0.86 / tw; font(); }
+    g.fillText(initials, W / 2, yc);
+    var d = g.getImageData(0, 0, c.width, c.height).data, pts = [];
+    for (var y = 0; y < c.height; y += step) for (var x = 0; x < c.width; x += step) {
+      if (d[(y * c.width + x) * 4 + 3] > 120) pts.push({ x: x, y: y });
+    }
+    return { pts: pts, fs: fs };
+  }
+
+  function setup() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var S = Math.floor(Math.min(W * 0.94, H * 0.52, 500));
+    var step = Math.max(6, Math.round(S / 62));
+    var rose = sampleRose(S, step);
+    var x0 = (W - S) / 2, y0 = H * 0.5 - S * 0.5;
+    var yc = H * 0.235;
+    var ini = sampleInitials(4, yc);
+    geo = { fs: step * 1.7 };
+    var el = $("#initials");
+    el.textContent = initials; el.style.fontSize = ini.fs + "px"; el.style.top = yc + "px";
+    var pts = shuffle(ini.pts);
+    var N = Math.max(rose.pts.length, pts.length);
+    parts = [];
+    for (var i = 0; i < N; i++) {
+      var r = rose.pts[i % rose.pts.length], q = pts[i % pts.length], L = r.L;
+      parts.push({
+        sx: Math.random() * W, sy: Math.random() * H,
+        rx: x0 + r.x, ry: y0 + r.y,
+        mx: W * 0.5 + (Math.random() - 0.5) * W * 1.1, my: H * 0.5 + (Math.random() - 0.5) * H * 0.8,
+        ix: q.x, iy: q.y,
+        delay: Math.random() * 1.6, dur: 1.4 + Math.random() * 1.1,
+        dB: Math.random() * 0.5, dC: Math.random() * 0.8, durC: 1.2 + Math.random() * 1.1,
+        sw: (Math.random() - 0.5) * 80, ph: Math.random() * 6.28, L: r.edge ? 0.95 : 1 - L * 0.8,
+        cA: r.leaf ? mixA([56, 84, 40], [104, 130, 76], L)
+          : r.edge ? mixA([160, 112, 30], [214, 168, 74], L)
+          : (L < 0.5 ? mixA([138, 30, 54], [176, 58, 80], L / 0.5) : mixA([176, 58, 80], [222, 112, 122], (L - 0.5) / 0.5)),
+        cB: mixA([160, 114, 36], [205, 160, 70], Math.random())
+      });
+    }
+  }
+
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], x, y, moving, c = 0;
+      var a1 = easeOut(clamp((t - p.delay) / p.dur));
+      x = lerp(p.sx, p.rx, a1) + Math.sin(t * 2 + p.ph) * 6 * (1 - a1);
+      y = lerp(p.sy, p.ry, a1) + Math.cos(t * 1.7 + p.ph) * 6 * (1 - a1);
+      moving = a1 < 1;
+      if (t > T.scatter) {
+        var b = easeIO(clamp((t - T.scatter - p.dB) / 1.2));
+        c = easeOut(clamp((t - T.form - p.dC) / p.durC));
+        var bx = lerp(p.rx, p.mx, b), by = lerp(p.ry, p.my, b), s = Math.sin(c * Math.PI) * p.sw;
+        x = lerp(bx, p.ix, c) + s * Math.cos(p.ph); y = lerp(by, p.iy, c) + s * Math.sin(p.ph);
+        moving = (b > 0 && b < 1) || (t > T.form + p.dC && c < 1);
+      }
+      var cc = c > 0 ? rgb(mixA(p.cA, p.cB, c)) : rgb(p.cA);
+      var inten = Math.min(0.999, (c > 0.5 ? 0.75 : p.L) * (0.9 + 0.1 * Math.sin(t * 2.2 + p.ph)));
+      var ch = moving ? GLYPHS[(i + Math.floor(t * 12)) % GLYPHS.length] : GLYPHS[Math.floor(Math.max(0, inten) * GLYPHS.length)];
+      ctx.font = "700 " + lerp(geo.fs, 8, c) + "px ui-monospace, Menlo, monospace";
+      ctx.globalAlpha = t < p.delay + p.dur ? 0.2 + 0.8 * clamp((t - p.delay) / p.dur) : 1;
+      ctx.fillStyle = cc; ctx.fillText(ch, x, y);
+    }
+    ctx.globalAlpha = 1;
+    if (t > T.done && !finished) finishIntro();
+    if (!finished || t < T.done + 2) raf = requestAnimationFrame(frame);
+  }
+
+  var intro = $("#intro"), bowBtn = $("#bowBtn");
+  function finishIntro() {
+    if (finished) return; finished = true;
+    intro.classList.add("is-initials");
+    setTimeout(function () { intro.classList.add("bow-in"); }, reduce ? 0 : 900);
+    setTimeout(function () { bowBtn.disabled = false; }, reduce ? 50 : 2300);
+    setTimeout(function () { intro.classList.add("tap-in"); }, reduce ? 0 : 2800);
+    setTimeout(function () { cancelAnimationFrame(raf); }, 3500);
+  }
+
+  function openInvite() {
+    if (bowBtn.disabled) return;
+    bowBtn.disabled = true;
+    intro.classList.add("is-open");
+    setTimeout(function () {
+      intro.hidden = true; root.classList.remove("locked");
+      window.scrollTo(0, 0); drawArt();
+      $("#names").focus({ preventScroll: true });
+    }, reduce ? 50 : 3000);
+    if (audio) audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {});
+  }
+
+  /* ===== Music ===== */
+  var audio = null, playing = false;
+  function syncMusic() {
+    $("#music").setAttribute("aria-label", playing ? "Pause music" : "Play music");
+    $("#musicWave").style.opacity = playing ? 1 : 0.25;
+  }
+  if (CONFIG.music) {
+    audio = new Audio(CONFIG.music); audio.loop = true; audio.preload = "none";
+    $("#music").hidden = false; syncMusic();
+    $("#music").addEventListener("click", function () {
+      if (playing) { audio.pause(); playing = false; syncMusic(); }
+      else audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {});
+    });
+  }
+
+  /* ===== Couple's link page ===== */
+  function initCouple() {
+    intro.hidden = true; $("#siteWrap").hidden = true; $("#couple").hidden = false; root.classList.remove("locked");
+    var base = $("#baseUrl"), name = $("#guestName"), note = $("#guestNote"), list = $("#linkList"), msg = $("#coupleMsg");
+    var saved = "";
+    try { saved = localStorage.getItem("invite-base") || ""; } catch (e) {}
+    base.value = CONFIG.inviteUrl || saved || location.href.split("#")[0];
+    note.addEventListener("input", function () { $("#noteCount").textContent = (160 - note.value.length) + " characters left"; });
+    base.addEventListener("change", function () { try { localStorage.setItem("invite-base", base.value.trim()); } catch (e) {} });
+    $("#makeLink").addEventListener("click", function () {
+      var n = name.value.trim(), t = note.value.trim(), b = base.value.trim().split("#")[0];
+      if (!b) { msg.textContent = "Paste the invitation page address first."; base.focus(); return; }
+      if (!n) { msg.textContent = "Type the guest's name first."; name.focus(); return; }
+      try { localStorage.setItem("invite-base", b); } catch (e) {}
+      var link = b + "#g" + toHex(n + "\n" + t);
+      var row = document.createElement("div"); row.className = "link-row";
+      var h = document.createElement("b"); h.textContent = n;
+      var inp = document.createElement("input"); inp.type = "text"; inp.readOnly = true; inp.value = link; inp.setAttribute("aria-label", "Link for " + n);
+      var act = document.createElement("div"); act.className = "link-actions";
+      var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn ghost"; cp.textContent = "Copy link";
+      cp.addEventListener("click", function () {
+        var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { inp.select(); });
+        else inp.select();
+      });
+      var wa = document.createElement("a"); wa.className = "btn ghost"; wa.textContent = "Send on WhatsApp"; wa.target = "_blank"; wa.rel = "noopener";
+      wa.href = "https://wa.me/?text=" + encodeURIComponent("Dear " + n + ", you are invited to the wedding of " + coupleNames + ". Open your invitation: " + link);
+      var pv = document.createElement("a"); pv.className = "btn ghost"; pv.textContent = "Preview"; pv.href = link; pv.target = "_blank"; pv.rel = "noopener";
+      [cp, wa, pv].forEach(function (x) { act.appendChild(x); });
+      row.appendChild(h); row.appendChild(inp); row.appendChild(act); list.insertBefore(row, list.firstChild);
+      msg.textContent = "Link ready for " + n + ". Copy it or send it on WhatsApp.";
+      name.value = ""; note.value = ""; $("#noteCount").textContent = "160 characters left";
+    });
+  }
+
+  /* ===== Start ===== */
+  fill();
+  if (isCouple) { initCouple(); return; }
+  root.classList.add("locked");
+  document.body.insertAdjacentHTML("afterbegin", globalDefs());
+  fillIllustrations();
+  tick(); setInterval(tick, 1000);
+  drawArt();
+  var resizeT;
+  window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { drawArt(); if (!finished) setup(); }, 200); });
+  bowBtn.addEventListener("click", openInvite);
+  $("#seeBtn").addEventListener("click", function () { $("#countSec").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+
+  function begin() {
+    setup();
+    if (reduce) { $("#rose").style.display = "none"; finishIntro(); }
+    else { t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  var started = false;
+  function go() { if (started) return; started = true; begin(); }
+  if (document.fonts && document.fonts.load) {
+    Promise.all([document.fonts.load('italic 700 80px "Playfair Display"')]).then(go, go);
+    setTimeout(go, 2500);
+  } else go();
+})();
+</script>
+
+</body>
+</html>

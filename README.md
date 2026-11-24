@@ -1,0 +1,7 @@
+# Sandra & Paschal: wedding invitation
+
+A single-page wedding invitation for 20 March 2027 in Owerri, Imo State, Nigeria.
+
+- `index.html` is the whole site (HTML, CSS and JavaScript in one file). Host it on any static host.
+- Wedding details are in the `CONFIG` block at the top of the script.
+- Guest links: open the site with `#couple` at the end of the address to create personalised links.
