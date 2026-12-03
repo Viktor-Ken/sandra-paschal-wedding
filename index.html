@@ -199,9 +199,67 @@ main { padding-bottom: 2rem; }
 .links { display: grid; gap: 1rem; }
 .link-row { display: grid; gap: .6rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .link-row b { font: 500 1.4rem/1.2 var(--serif); overflow-wrap: anywhere; }
-.link-row input { font-size: .85rem; }
+.link-row input { font: inherit; font-size: .85rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem; width: 100%; min-width: 0; }
 .link-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .msg { color: var(--muted); font-size: .9rem; min-height: 1.3em; }
+.tabs { display: flex; gap: .3rem; border-bottom: 1px solid var(--line); }
+.tabs button { appearance: none; cursor: pointer; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: .75rem .9rem; min-height: 2.75rem;
+  font: 500 .95rem/1.2 var(--text); color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+.pane { display: grid; gap: 1.2rem; }
+.pane[hidden] { display: none; }
+.mode { display: flex; flex-wrap: wrap; gap: .5rem; }
+.btn.ghost.on { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { appearance: none; cursor: pointer; font: 400 .85rem/1.2 var(--text); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .5rem .85rem; min-height: 2.5rem; }
+.field textarea.tall { min-height: 11rem; }
+.couple h2 { font: 500 1.6rem/1.2 var(--serif); }
+.mod-head { display: grid; gap: .8rem; }
+.mod-list { display: grid; gap: .8rem; }
+.mod-empty { color: var(--muted); font-size: .95rem; }
+.mod-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.mod-row .thumb { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: 6px; background: var(--paper-2); }
+.mod-row .meta { display: grid; gap: .25rem; min-width: 0; align-content: start; }
+.mod-row .meta b { font: 500 1.15rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.mod-row .meta span { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.mod-row .link-actions { margin-top: .35rem; }
+
+/* ===== The gallery that replaces the invitation after the wedding ===== */
+.gallery-site { padding-bottom: 4rem; }
+.gallery-site[hidden] { display: none; }
+.g-top { max-width: 40rem; margin-inline: auto; text-align: center; display: grid; justify-items: center; gap: .9rem; padding-block: clamp(2rem, 7vw, 3.5rem) 1.6rem; }
+.g-art { width: 100%; max-width: 24rem; height: 5.5rem; overflow: hidden; }
+.g-art svg { width: 100%; height: 100%; display: block; }
+.g-top h1 { font: 500 clamp(2.3rem, 9vw, 3.5rem)/1.06 var(--serif); text-wrap: balance; }
+.g-names { font: italic 600 1.45rem/1.2 var(--name); color: var(--gold); }
+.g-dear { font: italic 500 1.2rem/1.3 var(--serif); color: var(--muted); }
+.g-sub { color: var(--muted); max-width: 30rem; }
+.g-form { max-width: 34rem; margin-inline: auto; display: grid; gap: 1rem; padding-block: .5rem 2rem; }
+.g-form[hidden] { display: none; }
+.up-list { list-style: none; display: grid; gap: .5rem; padding: 0; }
+.up-list li { display: grid; gap: .3rem; font-size: .9rem; }
+.up-list li span { color: var(--muted); }
+.up-list progress { width: 100%; height: .4rem; accent-color: var(--gold); }
+.g-grid-wrap { max-width: 64rem; margin-inline: auto; display: grid; justify-items: center; gap: 1.5rem; }
+.g-grid { width: 100%; columns: 2 9rem; column-gap: .75rem; }
+.g-item { position: relative; break-inside: avoid; margin: 0 0 .75rem; padding: 5px; background: var(--card); border: 1px solid var(--line); box-shadow: inset 0 0 0 1px rgba(176, 132, 50, .25); }
+.g-item button { all: unset; display: block; width: 100%; cursor: pointer; }
+.g-item button:focus-visible { outline: 3px solid var(--fuchsia); outline-offset: 3px; }
+.g-item img, .g-item video { display: block; width: 100%; height: auto; background: var(--paper-2); }
+.g-play { position: absolute; left: 14px; bottom: 14px; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(58, 44, 29, .75); display: grid; place-items: center; pointer-events: none; }
+.g-play svg { width: 1rem; height: 1rem; fill: #FFF8E6; margin-left: 2px; }
+.g-empty { color: var(--muted); text-align: center; max-width: 28rem; }
+.lightbox { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: 100vw; max-height: 100svh; background: transparent; color: #FBF4E4; }
+.lightbox::backdrop { background: rgba(28, 21, 13, .94); }
+.lb-in { position: relative; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .8rem; padding: 3.5rem 1rem 1.2rem; }
+.lb-media { min-height: 0; display: grid; place-items: center; }
+.lb-media img, .lb-media video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lb-cap { text-align: center; font: italic 500 1.1rem/1.35 var(--serif); min-height: 1.5em; }
+.lb-btn { appearance: none; cursor: pointer; position: absolute; border: 0; border-radius: 50%; width: 2.9rem; height: 2.9rem; background: rgba(251, 244, 228, .16); color: #FBF4E4; font: 400 1.9rem/1 var(--text); display: grid; place-items: center; padding: 0 0 .2rem; }
+.lb-btn:focus-visible { outline: 3px solid #E3BE72; outline-offset: 2px; }
+.lb-x { top: .8rem; right: .8rem; }
+.lb-prev { left: .6rem; top: 50%; }
+.lb-next { right: .6rem; top: 50%; }
 
 </style>
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -292,27 +350,139 @@ main { padding-bottom: 2rem; }
 
 </main>
 
+<section class="gallery-site" id="gallerySite" hidden aria-labelledby="gTitle">
+  <div class="g-top pad">
+    <div class="g-art" id="gArt" aria-hidden="true"></div>
+    <p class="g-dear" id="gDear" hidden></p>
+    <h1 id="gTitle">Thank you for celebrating with us</h1>
+    <p class="g-names" id="gNames"></p>
+    <p class="g-sub">Share your photos and videos from the day. The couple approves each one before it appears here.</p>
+    <button class="pill" id="gOpenForm" type="button">Add your photos and videos</button>
+  </div>
+
+  <form class="g-form pad" id="gForm" hidden novalidate>
+    <div class="field">
+      <label for="gName">Your name</label>
+      <input id="gName" type="text" maxlength="60" autocomplete="name" placeholder="Ada Okafor">
+    </div>
+    <div class="field" id="gCodeWrap">
+      <label for="gCode">Wedding code</label>
+      <input id="gCode" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The code from the couple">
+      <small>The couple shared this code with their guests.</small>
+    </div>
+    <div class="field">
+      <label for="gCaption">A few words (optional)</label>
+      <input id="gCaption" type="text" maxlength="200" autocomplete="off" placeholder="Dancing before the cake">
+    </div>
+    <div class="field">
+      <label for="gFiles">Photos and videos</label>
+      <input id="gFiles" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple>
+      <small id="gLimit"></small>
+    </div>
+    <button class="btn" id="gSend" type="submit">Upload</button>
+    <ul class="up-list" id="gUp"></ul>
+    <p class="msg" id="gMsg" role="status"></p>
+  </form>
+
+  <div class="g-grid-wrap pad">
+    <div class="g-grid" id="gGrid"></div>
+    <p class="g-empty" id="gEmpty" role="status" hidden></p>
+    <button class="pill out" id="gMore" type="button" hidden>Show more</button>
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lb-in">
+    <button class="lb-btn lb-x" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous">&lsaquo;</button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next">&rsaquo;</button>
+    <div class="lb-media" id="lbMedia"></div>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</dialog>
+
 <section class="couple pad" id="couple" hidden>
   <div class="couple-inner">
-    <h1>Guest invitation links</h1>
-    <p class="help">Type a guest's name and, if you like, a short personal note. You get a link that greets them by name and shows the note only to them. Send each guest their own link.</p>
-    <div class="field">
-      <label for="baseUrl">Invitation page address</label>
-      <input id="baseUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste the invitation page address here">
-      <small>Paste the address of this invitation page once. This browser remembers it.</small>
+    <h1>The couple's corner</h1>
+    <div class="tabs" role="tablist" aria-label="Couple's corner">
+      <button type="button" role="tab" id="tabLinks" aria-selected="true" aria-controls="paneLinks">Invitation links</button>
+      <button type="button" role="tab" id="tabGal" aria-selected="false" aria-controls="paneGal">Gallery posts</button>
     </div>
-    <div class="field">
-      <label for="guestName">Guest name</label>
-      <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="Ada &amp; Chidi Okafor">
+
+    <div class="pane" id="paneLinks" role="tabpanel" aria-labelledby="tabLinks">
+      <p class="help">Make a link for one guest or for a whole group, such as a family, a friend circle or a church group. The link greets them by name and shows your message only to them.</p>
+      <div class="field">
+        <label for="baseUrl">Invitation page address</label>
+        <input id="baseUrl" type="url" inputmode="url" autocomplete="off" placeholder="Paste the invitation page address here">
+        <small>This is filled in for you. This browser remembers any change.</small>
+      </div>
+      <div class="mode" role="group" aria-label="How many links">
+        <button type="button" class="btn ghost on" id="modeOne" aria-pressed="true">One guest or group</button>
+        <button type="button" class="btn ghost" id="modeMany" aria-pressed="false">Many at once</button>
+      </div>
+
+      <div class="pane" id="oneBox">
+        <div class="field">
+          <label for="guestName">Guest or group</label>
+          <input id="guestName" type="text" maxlength="60" autocomplete="off" placeholder="Ada Okafor, or the Okafor family">
+          <small>Write it as you would after "Dear". The invitation reads "Dear Ada Okafor,".</small>
+        </div>
+        <div class="field">
+          <label for="guestNote">Your message (optional)</label>
+          <div class="chips" id="chips" role="group" aria-label="Start from a message"></div>
+          <textarea id="guestNote" maxlength="280" placeholder="We are so happy you will be there with us."></textarea>
+          <small id="noteCount">280 characters left</small>
+        </div>
+        <button class="btn" id="makeLink" type="button">Create link</button>
+      </div>
+
+      <div class="pane" id="manyBox" hidden>
+        <div class="field">
+          <label for="defaultNote">Message for everyone on the list (optional)</label>
+          <textarea id="defaultNote" maxlength="280" placeholder="We would love to celebrate with you."></textarea>
+          <small>Used for any line that has no message of its own.</small>
+        </div>
+        <div class="field">
+          <label for="bulk">Guests and groups, one per line</label>
+          <textarea id="bulk" class="tall" spellcheck="false" placeholder="Ada Okafor&#10;The Eze family | You are family, and the day needs you.&#10;Aunties from Enugu | Come ready to dance."></textarea>
+          <small>Put a bar "|" after the name to give that line its own message.</small>
+        </div>
+        <button class="btn" id="makeMany" type="button">Create all links</button>
+      </div>
+
+      <p class="msg" id="coupleMsg" role="status"></p>
+      <button class="btn ghost" id="copyAll" type="button" hidden>Copy all links</button>
+      <div class="links" id="linkList"></div>
     </div>
-    <div class="field">
-      <label for="guestNote">Personal note (optional)</label>
-      <textarea id="guestNote" maxlength="160" placeholder="We are so happy you will be there with us."></textarea>
-      <small id="noteCount">160 characters left</small>
+
+    <div class="pane" id="paneGal" role="tabpanel" aria-labelledby="tabGal" hidden>
+      <p class="help">Photos and videos from guests wait here until you approve them. After the wedding weekend the invitation changes into the gallery by itself, 24 hours after the ceremony starts. To see the gallery now, open the invitation address followed by <b>#gallery</b>.</p>
+      <p class="msg" id="modStatus" role="status"></p>
+      <form class="pane" id="modAuth" novalidate hidden>
+        <div class="field">
+          <label for="modEmail">Couple's email</label>
+          <input id="modEmail" type="email" autocomplete="username" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="modPass">Password</label>
+          <input id="modPass" type="password" autocomplete="current-password">
+        </div>
+        <button class="btn" type="submit" id="modSignIn">Sign in</button>
+      </form>
+      <div class="pane" id="modPanel" hidden>
+        <div class="mod-head">
+          <h2 id="pendCount">Waiting for approval</h2>
+          <div class="link-actions">
+            <button class="btn ghost" id="approveAll" type="button">Approve all</button>
+            <button class="btn ghost" id="modRefresh" type="button">Refresh</button>
+            <button class="btn ghost" id="modOut" type="button">Sign out</button>
+          </div>
+        </div>
+        <div class="mod-list" id="pendList"></div>
+        <h2>Already showing</h2>
+        <div class="mod-list" id="liveList"></div>
+      </div>
     </div>
-    <button class="btn" id="makeLink" type="button">Create link</button>
-    <p class="msg" id="coupleMsg" role="status"></p>
-    <div class="links" id="linkList"></div>
   </div>
 </section>
 
@@ -354,6 +524,8 @@ main { padding-bottom: 2rem; }
       { n: "White", c: "#FFFFFF" }
     ],
     music: "",                                /* web address or file of an MP3; leave empty for no music */
+    galleryAfterHours: 24,                    /* the invitation becomes the gallery this many hours after dateISO */
+    supabase: { url: "", anonKey: "", bucket: "wedding-gallery", maxVideoMB: 50 },   /* see SETUP.md */
     inviteUrl: "",                            /* leave empty: the guest-link page fills in this page's own address */
     draftNotes: false                         /* set to false to hide the dashed draft notes */
   };
@@ -374,12 +546,14 @@ main { padding-bottom: 2rem; }
     if (!m || m[1].length % 2) return null;
     try {
       var parts = fromHex(m[1]).split("\n");
-      var n = (parts[0] || "").slice(0, 60).trim(), t = (parts[1] || "").slice(0, 200).trim();
+      var n = (parts[0] || "").slice(0, 60).trim(), t = (parts[1] || "").slice(0, 300).trim();
       return n || t ? { name: n, note: t } : null;
     } catch (e) { return null; }
   }
   var hash = location.hash.replace(/^#/, "");
   var isCouple = hash === "couple";
+  var galleryAt = new Date(CONFIG.dateISO).getTime() + CONFIG.galleryAfterHours * 3600000;
+  var isGallery = hash === "gallery" || Date.now() >= galleryAt;
   var guest = parseGuest(hash);
   var coupleNames = CONFIG.bride + " & " + CONFIG.partner;
   var initials = (CONFIG.initials || (CONFIG.bride.charAt(0) + " & " + CONFIG.partner.charAt(0))).toUpperCase();
@@ -818,44 +992,355 @@ main { padding-bottom: 2rem; }
     });
   }
 
-  /* ===== Couple's link page ===== */
+  /* ===== Online storage for the gallery (Supabase, see SETUP.md) ===== */
+  var SB = CONFIG.supabase || {};
+  var sbOn = !!(SB.url && SB.anonKey);
+  var BUCKET = SB.bucket || "wedding-gallery";
+  var MAX_VIDEO = (SB.maxVideoMB || 50) * 1048576;
+  var memToken = "";
+  function getToken() { try { return sessionStorage.getItem("gal-token") || memToken; } catch (e) { return memToken; } }
+  function setToken(t) {
+    memToken = t || "";
+    try { if (t) sessionStorage.setItem("gal-token", t); else sessionStorage.removeItem("gal-token"); } catch (e) {}
+  }
+  function apiUrl(p) { return String(SB.url).replace(/\/+$/, "") + p; }
+  function api(path, opt, token) {
+    opt = opt || {};
+    var h = { apikey: SB.anonKey, Authorization: "Bearer " + (token || SB.anonKey) };
+    if (opt.json !== undefined) { h["Content-Type"] = "application/json"; opt.body = JSON.stringify(opt.json); delete opt.json; }
+    opt.headers = Object.assign(h, opt.headers || {});
+    return fetch(apiUrl(path), opt).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { var e = new Error(t || ("HTTP " + r.status)); e.status = r.status; throw e; });
+      if (r.status === 204) return null;
+      return r.text().then(function (t) { try { return t ? JSON.parse(t) : null; } catch (e) { return null; } });
+    });
+  }
+  function fileUrl(path) { return apiUrl("/storage/v1/object/public/" + BUCKET + "/" + path); }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function mediaNode(p, big) {
+    var u = fileUrl(p.path);
+    if (p.kind === "video") {
+      var v = document.createElement("video");
+      v.playsInline = true;
+      if (big) { v.src = u; v.controls = true; v.autoplay = true; }
+      else { v.src = u + "#t=0.1"; v.preload = "metadata"; v.muted = true; }
+      return v;
+    }
+    var i = new Image();
+    i.src = u; i.alt = p.caption || ("Photo from " + (p.author || "the wedding"));
+    if (!big) { i.loading = "lazy"; i.decoding = "async"; }
+    return i;
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+  }
+
+  /* ===== Gallery page ===== */
+  function initGallery() {
+    intro.hidden = true; $("#siteWrap").hidden = true; $("#couple").hidden = true; $("#gallerySite").hidden = false; root.classList.remove("locked");
+    document.title = coupleNames + " Wedding Gallery";
+    document.body.insertAdjacentHTML("afterbegin", globalDefs());
+    $("#gArt").innerHTML = bloomRow(380, 88);
+    $("#gNames").textContent = coupleNames + ", " + CONFIG.dateLabel;
+    if (guest && guest.name) { $("#gDear").hidden = false; $("#gDear").textContent = "Dear " + guest.name + ","; }
+
+    var grid = $("#gGrid"), empty = $("#gEmpty"), more = $("#gMore"), PAGE = 24, offset = 0, items = [], cur = 0;
+    var form = $("#gForm"), codeWrap = $("#gCodeWrap"), busy = false;
+    $("#gLimit").textContent = "Photos are resized for you. Videos can be up to " + Math.round(MAX_VIDEO / 1048576) + " MB each (MP4, MOV or WebM).";
+    function syncMode() { codeWrap.hidden = !!(sbOn && getToken()); }
+    syncMode();
+    try { $("#gCode").value = sessionStorage.getItem("gal-code") || ""; } catch (e) {}
+
+    $("#gOpenForm").addEventListener("click", function () {
+      form.hidden = !form.hidden;
+      if (!form.hidden) { syncMode(); $("#gName").focus(); form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    });
+
+    if (!sbOn) {
+      empty.hidden = false; empty.textContent = "The gallery is not switched on yet. Please check back soon.";
+      $("#gSend").disabled = true; return;
+    }
+
+    function addItem(p) {
+      var fig = mk("figure", "g-item"), b = mk("button");
+      b.type = "button"; b.setAttribute("aria-label", (p.kind === "video" ? "Play video" : "Open photo") + (p.author ? " from " + p.author : ""));
+      b.appendChild(mediaNode(p, false));
+      if (p.kind === "video") { var pl = mk("span", "g-play"); pl.innerHTML = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>'; fig.appendChild(pl); }
+      var idx = items.length; items.push(p);
+      b.addEventListener("click", function () { openBox(idx); });
+      fig.insertBefore(b, fig.firstChild); grid.appendChild(fig);
+    }
+    function loadPage() {
+      api("/rest/v1/posts?select=id,kind,path,author,caption,created_at&approved=eq.true&order=created_at.desc&limit=" + PAGE + "&offset=" + offset).then(function (rows) {
+        rows = rows || [];
+        rows.forEach(addItem); offset += rows.length; more.hidden = rows.length < PAGE;
+        empty.hidden = items.length > 0;
+        if (!items.length) empty.textContent = "The first photos and videos will appear here once the couple approves them.";
+      }).catch(function () { empty.hidden = false; empty.textContent = "The gallery could not load. Check your connection and refresh the page."; });
+    }
+    more.addEventListener("click", loadPage);
+    loadPage();
+
+    var box = $("#lightbox");
+    function openBox(i) {
+      cur = i; var p = items[i], m = $("#lbMedia");
+      m.textContent = ""; m.appendChild(mediaNode(p, true));
+      $("#lbCap").textContent = [p.caption, p.author ? "Shared by " + p.author : ""].filter(Boolean).join(" · ");
+      $("#lbPrev").hidden = i <= 0; $("#lbNext").hidden = i >= items.length - 1;
+      if (!box.open) { if (box.showModal) box.showModal(); else box.setAttribute("open", ""); }
+    }
+    function closeBox() { $("#lbMedia").textContent = ""; if (box.close) box.close(); else box.removeAttribute("open"); }
+    $("#lbClose").addEventListener("click", closeBox);
+    $("#lbPrev").addEventListener("click", function () { if (cur > 0) openBox(cur - 1); });
+    $("#lbNext").addEventListener("click", function () { if (cur < items.length - 1) openBox(cur + 1); });
+    box.addEventListener("close", function () { $("#lbMedia").textContent = ""; });
+    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" && cur > 0) openBox(cur - 1);
+      if (e.key === "ArrowRight" && cur < items.length - 1) openBox(cur + 1);
+    });
+
+    /* ----- Uploading ----- */
+    function prepImage(f) {
+      if (f.type === "image/gif") return Promise.resolve({ blob: f, type: "image/gif", ext: "gif" });
+      var plain = { jpeg: "jpg", png: "png", webp: "webp" }[(f.type || "").replace("image/", "")];
+      var asIs = plain ? { blob: f, type: f.type, ext: plain } : null;
+      if (!window.createImageBitmap) return asIs ? Promise.resolve(asIs) : Promise.reject(new Error("This photo format is not supported."));
+      return createImageBitmap(f).then(function (bm) {
+        var s = Math.min(1, 1800 / Math.max(bm.width, bm.height));
+        var c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+        c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+        return new Promise(function (res, rej) {
+          c.toBlob(function (b) { b ? res({ blob: b, type: "image/jpeg", ext: "jpg" }) : rej(new Error("convert")); }, "image/jpeg", 0.86);
+        });
+      }).catch(function () { if (asIs) return asIs; throw new Error("This photo format is not supported."); });
+    }
+    function prepFile(f) {
+      if (/^image\//.test(f.type)) return prepImage(f).then(function (r) { r.kind = "image"; return r; });
+      var ext = { "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm" }[f.type];
+      if (!ext) return Promise.reject(new Error("Only MP4, MOV and WebM videos can be added."));
+      if (f.size > MAX_VIDEO) return Promise.reject(new Error("This video is over " + Math.round(MAX_VIDEO / 1048576) + " MB. Trim it and try again."));
+      return Promise.resolve({ blob: f, type: f.type, ext: ext, kind: "video" });
+    }
+    function sendBlob(blob, path, type, token, onp) {
+      return new Promise(function (res, rej) {
+        var x = new XMLHttpRequest();
+        x.open("POST", apiUrl("/storage/v1/object/" + BUCKET + "/" + path));
+        x.setRequestHeader("apikey", SB.anonKey); x.setRequestHeader("Authorization", "Bearer " + (token || SB.anonKey));
+        x.setRequestHeader("Content-Type", type); x.setRequestHeader("x-upsert", "false");
+        x.upload.onprogress = function (e) { if (e.lengthComputable) onp(e.loaded / e.total); };
+        x.onload = function () { if (x.status < 300) res(); else { var e = new Error(x.responseText || ("HTTP " + x.status)); e.status = x.status; rej(e); } };
+        x.onerror = function () { rej(new Error("The connection dropped. Please try again.")); };
+        x.send(blob);
+      });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var msg = $("#gMsg"), files = [].slice.call($("#gFiles").files), author = $("#gName").value.trim(), cap = $("#gCaption").value.trim();
+      var token = getToken(), code = $("#gCode").value.trim(), list = $("#gUp");
+      if (!author) { msg.textContent = "Please type your name."; $("#gName").focus(); return; }
+      if (!token && !code) { msg.textContent = "Please type the wedding code."; $("#gCode").focus(); return; }
+      if (!files.length) { msg.textContent = "Choose at least one photo or video."; $("#gFiles").focus(); return; }
+      busy = true; $("#gSend").disabled = true; msg.textContent = "Checking..."; list.textContent = "";
+      var ok = token ? Promise.resolve(true) : api("/rest/v1/rpc/check_code", { method: "POST", json: { p_code: code } });
+      var done = 0;
+      ok.then(function (good) {
+        if (!good) { var er = new Error("wrong_code"); er.wrong = true; throw er; }
+        try { sessionStorage.setItem("gal-code", code); } catch (x) {}
+        msg.textContent = "Uploading...";
+        return files.reduce(function (chain, f) {
+          return chain.then(function () {
+            var li = mk("li"), nm = mk("span", "", f.name), pr = document.createElement("progress");
+            pr.max = 1; pr.value = 0; li.appendChild(nm); li.appendChild(pr); list.appendChild(li);
+            return prepFile(f).then(function (pf) {
+              var path = "incoming/" + uuid() + "." + pf.ext;
+              return sendBlob(pf.blob, path, pf.type, token, function (v) { pr.value = v; }).then(function () {
+                if (token) return api("/rest/v1/posts", { method: "POST", json: { path: path, kind: pf.kind, author: author, caption: cap, approved: true }, headers: { Prefer: "return=minimal" } }, token);
+                return api("/rest/v1/rpc/submit_post", { method: "POST", json: { p_code: code, p_path: path, p_kind: pf.kind, p_author: author, p_caption: cap } });
+              });
+            }).then(function () { pr.value = 1; nm.textContent = f.name + " is added"; done++; })
+              .catch(function (err) { if (err.status === 401 || err.status === 403) throw err; pr.remove(); nm.textContent = f.name + ": " + (err.message || "could not be added").slice(0, 120); });
+          });
+        }, Promise.resolve());
+      }).then(function () {
+        msg.textContent = done ? "Thank you! " + done + (done === 1 ? " file is" : " files are") + (token ? " now showing." : " added. They will show once the couple approves them.") : "Nothing was added. See the notes above.";
+        $("#gFiles").value = "";
+        if (token && done) { offset = 0; items = []; grid.textContent = ""; loadPage(); }
+      }).catch(function (err) {
+        if (err.wrong) { msg.textContent = "That wedding code is not right. Please check it and try again."; $("#gCode").focus(); }
+        else if (err.status === 401 || err.status === 403) { setToken(""); syncMode(); msg.textContent = "Your couple sign-in has ended. Type the wedding code to continue."; }
+        else msg.textContent = "Something went wrong. Please try again.";
+      }).then(function () { busy = false; $("#gSend").disabled = false; });
+    });
+  }
+
+  /* ===== Couple's corner: links and gallery approvals ===== */
+  var NOTES = [
+    ["Family", "You are family, and the day would not be the same without you."],
+    ["Friends", "You have been part of our story. Come and celebrate with us."],
+    ["Church family", "Join us as we thank God and make our vows before our church family."],
+    ["Colleagues", "We would love to share our day with you."]
+  ];
   function initCouple() {
-    intro.hidden = true; $("#siteWrap").hidden = true; $("#couple").hidden = false; root.classList.remove("locked");
-    var base = $("#baseUrl"), name = $("#guestName"), note = $("#guestNote"), list = $("#linkList"), msg = $("#coupleMsg");
+    intro.hidden = true; $("#siteWrap").hidden = true; $("#gallerySite").hidden = true; $("#couple").hidden = false; root.classList.remove("locked");
+    var base = $("#baseUrl"), name = $("#guestName"), note = $("#guestNote"), list = $("#linkList"), msg = $("#coupleMsg"), copyAll = $("#copyAll");
+    var made = [];
     var saved = "";
     try { saved = localStorage.getItem("invite-base") || ""; } catch (e) {}
     base.value = CONFIG.inviteUrl || saved || location.href.split("#")[0];
-    note.addEventListener("input", function () { $("#noteCount").textContent = (160 - note.value.length) + " characters left"; });
     base.addEventListener("change", function () { try { localStorage.setItem("invite-base", base.value.trim()); } catch (e) {} });
-    $("#makeLink").addEventListener("click", function () {
-      var n = name.value.trim(), t = note.value.trim(), b = base.value.trim().split("#")[0];
-      if (!b) { msg.textContent = "Paste the invitation page address first."; base.focus(); return; }
-      if (!n) { msg.textContent = "Type the guest's name first."; name.focus(); return; }
+
+    function tab(which) {
+      var links = which === "links";
+      $("#paneLinks").hidden = !links; $("#paneGal").hidden = links;
+      $("#tabLinks").setAttribute("aria-selected", links); $("#tabGal").setAttribute("aria-selected", !links);
+      if (!links) initModeration();
+    }
+    $("#tabLinks").addEventListener("click", function () { tab("links"); });
+    $("#tabGal").addEventListener("click", function () { tab("gal"); });
+
+    function mode(many) {
+      $("#oneBox").hidden = many; $("#manyBox").hidden = !many;
+      $("#modeOne").classList.toggle("on", !many); $("#modeMany").classList.toggle("on", many);
+      $("#modeOne").setAttribute("aria-pressed", !many); $("#modeMany").setAttribute("aria-pressed", many);
+    }
+    $("#modeOne").addEventListener("click", function () { mode(false); });
+    $("#modeMany").addEventListener("click", function () { mode(true); });
+
+    NOTES.forEach(function (n) {
+      var c = mk("button", "chip", n[0]); c.type = "button";
+      c.addEventListener("click", function () { note.value = n[1]; note.dispatchEvent(new Event("input")); note.focus(); });
+      $("#chips").appendChild(c);
+    });
+    note.addEventListener("input", function () { $("#noteCount").textContent = (280 - note.value.length) + " characters left"; });
+
+    function baseOk() {
+      var b = base.value.trim().split("#")[0];
+      if (!b) { msg.textContent = "Paste the invitation page address first."; base.focus(); return ""; }
       try { localStorage.setItem("invite-base", b); } catch (e) {}
+      return b;
+    }
+    function addRow(n, t, b) {
       var link = b + "#g" + toHex(n + "\n" + t);
-      var row = document.createElement("div"); row.className = "link-row";
-      var h = document.createElement("b"); h.textContent = n;
-      var inp = document.createElement("input"); inp.type = "text"; inp.readOnly = true; inp.value = link; inp.setAttribute("aria-label", "Link for " + n);
-      var act = document.createElement("div"); act.className = "link-actions";
-      var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn ghost"; cp.textContent = "Copy link";
+      made.push({ n: n, link: link });
+      var row = mk("div", "link-row"), h = mk("b", "", n);
+      var inp = mk("input"); inp.type = "text"; inp.readOnly = true; inp.value = link; inp.setAttribute("aria-label", "Link for " + n);
+      var act = mk("div", "link-actions");
+      var cp = mk("button", "btn ghost", "Copy link"); cp.type = "button";
       cp.addEventListener("click", function () {
         var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1800); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { inp.select(); });
         else inp.select();
       });
-      var wa = document.createElement("a"); wa.className = "btn ghost"; wa.textContent = "Send on WhatsApp"; wa.target = "_blank"; wa.rel = "noopener";
+      var wa = mk("a", "btn ghost", "Send on WhatsApp"); wa.target = "_blank"; wa.rel = "noopener";
       wa.href = "https://wa.me/?text=" + encodeURIComponent("Dear " + n + ", you are invited to the wedding of " + coupleNames + ". Open your invitation: " + link);
-      var pv = document.createElement("a"); pv.className = "btn ghost"; pv.textContent = "Preview"; pv.href = link; pv.target = "_blank"; pv.rel = "noopener";
+      var pv = mk("a", "btn ghost", "Preview"); pv.href = link; pv.target = "_blank"; pv.rel = "noopener";
       [cp, wa, pv].forEach(function (x) { act.appendChild(x); });
       row.appendChild(h); row.appendChild(inp); row.appendChild(act); list.insertBefore(row, list.firstChild);
+      copyAll.hidden = false;
+    }
+    $("#makeLink").addEventListener("click", function () {
+      var n = name.value.trim(), t = note.value.trim(), b = baseOk();
+      if (!b) return;
+      if (!n) { msg.textContent = "Type the guest or group name first."; name.focus(); return; }
+      addRow(n, t, b);
       msg.textContent = "Link ready for " + n + ". Copy it or send it on WhatsApp.";
-      name.value = ""; note.value = ""; $("#noteCount").textContent = "160 characters left";
+      name.value = ""; note.value = ""; $("#noteCount").textContent = "280 characters left";
     });
+    $("#makeMany").addEventListener("click", function () {
+      var b = baseOk(); if (!b) return;
+      var dflt = $("#defaultNote").value.trim().slice(0, 280);
+      var lines = $("#bulk").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 150);
+      if (!lines.length) { msg.textContent = "Add at least one guest or group, one per line."; $("#bulk").focus(); return; }
+      lines.reverse().forEach(function (ln) {
+        var i = ln.indexOf("|"), n = (i < 0 ? ln : ln.slice(0, i)).trim().slice(0, 60), t = (i < 0 ? "" : ln.slice(i + 1)).trim().slice(0, 280) || dflt;
+        if (n) addRow(n, t, b);
+      });
+      msg.textContent = lines.length + (lines.length === 1 ? " link is" : " links are") + " ready below. Copy each one or send it on WhatsApp.";
+      $("#bulk").value = "";
+    });
+    copyAll.addEventListener("click", function () {
+      var text = made.slice().reverse().map(function (m) { return m.n + "\t" + m.link; }).join("\n");
+      var ok = function () { copyAll.textContent = "Copied"; setTimeout(function () { copyAll.textContent = "Copy all links"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { msg.textContent = "Your browser blocked copying. Copy each link instead."; });
+      else msg.textContent = "Your browser blocked copying. Copy each link instead.";
+    });
+  }
+
+  var modStarted = false;
+  function initModeration() {
+    if (modStarted) return; modStarted = true;
+    var status = $("#modStatus"), auth = $("#modAuth"), panel = $("#modPanel");
+    if (!sbOn) { status.textContent = "The gallery storage is not connected yet. Follow SETUP.md, then add the project address and key to the settings."; return; }
+    function showAuth(text) { panel.hidden = true; auth.hidden = false; status.textContent = text || "Sign in with the couple's email to approve photos and videos."; }
+    function row(p, pending) {
+      var r = mk("div", "mod-row"), t = mediaNode(p, false); t.className = "thumb";
+      if (t.tagName === "VIDEO") t.controls = false;
+      var m = mk("div", "meta");
+      m.appendChild(mk("b", "", p.author || "A guest"));
+      if (p.caption) m.appendChild(mk("span", "", p.caption));
+      m.appendChild(mk("span", "", (p.kind === "video" ? "Video, " : "Photo, ") + new Date(p.created_at).toLocaleString()));
+      var act = mk("div", "link-actions");
+      if (pending) { var ap = mk("button", "btn ghost", "Approve"); ap.type = "button"; ap.addEventListener("click", function () { approve([p.id]); }); act.appendChild(ap); }
+      var dl = mk("button", "btn ghost", "Delete"); dl.type = "button"; dl.addEventListener("click", function () { remove(p); }); act.appendChild(dl);
+      m.appendChild(act); r.appendChild(t); r.appendChild(m); return r;
+    }
+    function fail(e) {
+      if (e && (e.status === 401 || e.status === 403)) { setToken(""); showAuth("Your sign-in has ended. Please sign in again."); }
+      else status.textContent = "Something went wrong. Check your connection and try again.";
+    }
+    function load() {
+      var t = getToken();
+      status.textContent = "Loading...";
+      Promise.all([
+        api("/rest/v1/posts?select=*&approved=eq.false&order=created_at.desc", {}, t),
+        api("/rest/v1/posts?select=*&approved=eq.true&order=created_at.desc&limit=60", {}, t)
+      ]).then(function (res) {
+        var pend = res[0] || [], live = res[1] || [], pl = $("#pendList"), ll = $("#liveList");
+        auth.hidden = true; panel.hidden = false; status.textContent = "";
+        $("#pendCount").textContent = pend.length ? pend.length + " waiting for approval" : "Nothing waiting for approval";
+        $("#approveAll").hidden = !pend.length;
+        pl.textContent = ""; ll.textContent = "";
+        pend.forEach(function (p) { pl.appendChild(row(p, true)); });
+        live.forEach(function (p) { ll.appendChild(row(p, false)); });
+        if (!live.length) ll.appendChild(mk("p", "mod-empty", "Nothing is showing in the gallery yet."));
+      }).catch(fail);
+    }
+    function approve(ids) {
+      Promise.all(ids.map(function (id) {
+        return api("/rest/v1/posts?id=eq." + encodeURIComponent(id), { method: "PATCH", json: { approved: true }, headers: { Prefer: "return=minimal" } }, getToken());
+      })).then(load).catch(fail);
+    }
+    function remove(p) {
+      var t = getToken();
+      api("/storage/v1/object/" + BUCKET + "/" + p.path, { method: "DELETE" }, t).catch(function (e) { if (e.status === 401 || e.status === 403) throw e; })
+        .then(function () { return api("/rest/v1/posts?id=eq." + encodeURIComponent(p.id), { method: "DELETE" }, t); })
+        .then(load).catch(fail);
+    }
+    $("#approveAll").addEventListener("click", function () {
+      api("/rest/v1/posts?select=id&approved=eq.false", {}, getToken()).then(function (rows) { approve((rows || []).map(function (r) { return r.id; })); }).catch(fail);
+    });
+    $("#modRefresh").addEventListener("click", load);
+    $("#modOut").addEventListener("click", function () { setToken(""); showAuth("You are signed out."); });
+    auth.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = $("#modEmail").value.trim(), pw = $("#modPass").value;
+      if (!em || !pw) { status.textContent = "Type the couple's email and password."; return; }
+      status.textContent = "Signing in...";
+      api("/auth/v1/token?grant_type=password", { method: "POST", json: { email: em, password: pw } }).then(function (r) {
+        if (!r || !r.access_token) throw new Error("no token");
+        setToken(r.access_token); $("#modPass").value = ""; load();
+      }).catch(function (er) { status.textContent = er.status === 400 ? "That email or password is not right." : "Could not sign in. Check your connection and try again."; });
+    });
+    if (getToken()) load(); else showAuth();
   }
 
   /* ===== Start ===== */
   fill();
   if (isCouple) { initCouple(); return; }
+  if (isGallery) { initGallery(); return; }
   root.classList.add("locked");
   document.body.insertAdjacentHTML("afterbegin", globalDefs());
   fillIllustrations();
