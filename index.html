@@ -1111,7 +1111,7 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     if (!revealer()) return;
     root.classList.add("sr-on");
     var d = 0.1;
-    [["#lead", "c"], ["#dear", "c"], ["#names span:first-child", "c"], ["#names .amp-row", "p"], ["#names span:last-child", "c"],
+    [["#lead", "c"], ["#dear", "c"], ["#names > span:first-child", "c"], ["#names > .amp-row", "p"], ["#names > span:last-child", "c"],
      [".hero .script", "c"], ["#fullNames", "c"], ["#dateCap", "c"], ["#note", "m"]].forEach(function (h) {
       var e = $(h[0]); if (!e || e.hidden) return;
       if (h[1] === "c") chars(e, d); else mark(e, h[1] === "p" ? "sr-pop" : "", d);
