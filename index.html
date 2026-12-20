@@ -326,7 +326,6 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
       <p class="sub" id="fullNames" style="font:italic 400 1.05rem/1.4 var(--serif);color:var(--muted)"></p>
       <p class="cap date" id="dateCap"></p>
       <aside class="note-for-you" id="note" hidden><p id="noteText"></p><small id="noteFrom"></small></aside>
-      <button class="pill" id="seeBtn" type="button">See the details</button>
     </div>
   </header>
 
@@ -381,7 +380,7 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
       <form class="rsvp" id="rsvpForm" novalidate>
         <div class="field">
           <label for="rName">Full name</label>
-          <input id="rName" type="text" maxlength="80" autocomplete="name" placeholder="Ada Okafor">
+          <input id="rName" type="text" maxlength="80" autocomplete="name">
         </div>
         <fieldset class="field choices">
           <legend>Will you be attending?</legend>
@@ -392,7 +391,7 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
           <label for="rPhone">Phone number</label>
           <div class="phone-row">
             <select id="rCountry" aria-label="Country and dialling code"></select>
-            <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="801 234 5678">
+            <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20">
           </div>
         </div>
         <label class="choice plus"><input type="checkbox" id="rPlus"><span>I am bringing a plus one</span></label>
@@ -1113,7 +1112,7 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     root.classList.add("sr-on");
     var d = 0.1;
     [["#lead", "c"], ["#dear", "c"], ["#names span:first-child", "c"], ["#names .amp-row", "p"], ["#names span:last-child", "c"],
-     [".hero .script", "c"], ["#fullNames", "c"], ["#dateCap", "c"], ["#note", "m"], ["#seeBtn", "m"]].forEach(function (h) {
+     [".hero .script", "c"], ["#fullNames", "c"], ["#dateCap", "c"], ["#note", "m"]].forEach(function (h) {
       var e = $(h[0]); if (!e || e.hidden) return;
       if (h[1] === "c") chars(e, d); else mark(e, h[1] === "p" ? "sr-pop" : "", d);
       d += 0.42;
@@ -1262,7 +1261,10 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
         var c = document.createElement("canvas"); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
         c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
         return new Promise(function (res, rej) {
-          c.toBlob(function (b) { b ? res({ blob: b, type: "image/jpeg", ext: "jpg" }) : rej(new Error("convert")); }, "image/jpeg", 0.86);
+          c.toBlob(function (b) {
+            if (b && b.type === "image/webp") return res({ blob: b, type: "image/webp", ext: "webp" });
+            c.toBlob(function (j) { j ? res({ blob: j, type: "image/jpeg", ext: "jpg" }) : rej(new Error("convert")); }, "image/jpeg", 0.86);
+          }, "image/webp", 0.82);
         });
       }).catch(function () { if (asIs) return asIs; throw new Error("This photo format is not supported."); });
     }
@@ -1278,7 +1280,7 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
         var x = new XMLHttpRequest();
         x.open("POST", apiUrl("/storage/v1/object/" + BUCKET + "/" + path));
         x.setRequestHeader("apikey", SB.anonKey); x.setRequestHeader("Authorization", "Bearer " + (token || SB.anonKey));
-        x.setRequestHeader("Content-Type", type); x.setRequestHeader("x-upsert", "false");
+        x.setRequestHeader("Content-Type", type); x.setRequestHeader("x-upsert", "false"); x.setRequestHeader("cache-control", "max-age=31536000");
         x.upload.onprogress = function (e) { if (e.lengthComputable) onp(e.loaded / e.total); };
         x.onload = function () { if (x.status < 300) res(); else { var e = new Error(x.responseText || ("HTTP " + x.status)); e.status = x.status; rej(e); } };
         x.onerror = function () { rej(new Error("The connection dropped. Please try again.")); };
@@ -1608,7 +1610,6 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
   var resizeT;
   window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { drawArt(); if (!finished) setup(); }, 200); });
   bowBtn.addEventListener("click", openInvite);
-  $("#seeBtn").addEventListener("click", function () { $("#countSec").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
 
   function begin() {
     setup();
