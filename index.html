@@ -1,8 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sandra's Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,6 +222,24 @@ main { padding-bottom: 2rem; }
   transition: opacity .3s ease, transform .3s ease, filter .3s ease; }
 .sr-on .sr-words.in .w { opacity: 1; transform: none; filter: none;
   transition: opacity .8s ease calc(var(--d, 0s) + var(--i, 0) * .08s), transform 1s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0s) + var(--i, 0) * .08s), filter .8s ease calc(var(--d, 0s) + var(--i, 0) * .08s); }
+.field select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem .6rem; width: 100%; min-width: 0; }
+.rsvp { width: 100%; max-width: 27rem; display: grid; gap: 1.15rem; text-align: left; margin-top: .6rem; }
+.rsvp .field input:focus-visible, .rsvp .field select:focus-visible, .choice:has(input:focus-visible) { outline: 3px solid var(--fuchsia); outline-offset: 2px; }
+fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
+.choices { gap: .6rem; }
+.choice { display: flex; align-items: center; gap: .8rem; min-height: 3.1rem; padding: .7rem .95rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; font: 400 1rem/1.3 var(--text); color: var(--ink); }
+.choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--gold); flex: none; margin: 0; }
+.choice:has(input:checked) { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.choice:has(input:disabled) { opacity: .5; cursor: default; }
+.phone-row { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: .6rem; }
+.rsvp .btn { justify-self: stretch; }
+.rsvp .pill { justify-self: center; }
+.rsvp .msg { text-align: center; }
+.rsvp-stats { font: 500 1.1rem/1.4 var(--serif); }
+.rsvp-row { display: grid; gap: .3rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.rsvp-row b { font: 500 1.2rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.rsvp-row span, .rsvp-row a { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
 .tabs { display: flex; gap: .3rem; border-bottom: 1px solid var(--line); }
 .tabs button { appearance: none; cursor: pointer; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: .75rem .9rem; min-height: 2.75rem;
   font: 500 .95rem/1.2 var(--text); color: var(--muted); }
@@ -285,9 +300,6 @@ main { padding-bottom: 2rem; }
 .lb-next { right: .6rem; top: 50%; }
 
 </style>
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
 
 <div class="intro" id="intro" role="dialog" aria-label="Wedding invitation">
   <div class="reveal"></div>
@@ -359,6 +371,38 @@ main { padding-bottom: 2rem; }
     </div>
   </section>
 
+
+  <section class="sec pad" id="rsvp" aria-labelledby="h-rsvp">
+    <div class="edge l" id="edgeR" aria-hidden="true"></div>
+    <div class="sec-in">
+      <svg class="art" id="artRsvp" viewBox="0 0 180 160" aria-hidden="true"></svg>
+      <h2 id="h-rsvp">RSVP</h2>
+      <p class="sub">Kindly let us know if you will be joining us</p>
+      <form class="rsvp" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="rName">Full name</label>
+          <input id="rName" type="text" maxlength="80" autocomplete="name" placeholder="Ada Okafor">
+        </div>
+        <fieldset class="field choices">
+          <legend>Will you be attending?</legend>
+          <label class="choice"><input type="radio" name="rAtt" value="yes"><span>Yes, I will be there</span></label>
+          <label class="choice"><input type="radio" name="rAtt" value="no"><span>Sorry, I cannot make it</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="rPhone">Phone number</label>
+          <div class="phone-row">
+            <select id="rCountry" aria-label="Country and dialling code"></select>
+            <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="801 234 5678">
+          </div>
+        </div>
+        <label class="choice plus"><input type="checkbox" id="rPlus"><span>I am bringing a plus one</span></label>
+        <button class="btn" id="rSend" type="submit">Send my RSVP</button>
+        <p class="msg" id="rMsg" role="status"></p>
+        <a class="pill out" id="rWa" hidden target="_blank" rel="noopener">Send it to the couple on WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <section class="gallery-site" id="gallerySite" hidden aria-labelledby="gTitle">
@@ -418,6 +462,21 @@ main { padding-bottom: 2rem; }
     <div class="tabs" role="tablist" aria-label="Couple's corner">
       <button type="button" role="tab" id="tabLinks" aria-selected="true" aria-controls="paneLinks">Invitation links</button>
       <button type="button" role="tab" id="tabGal" aria-selected="false" aria-controls="paneGal">Gallery posts</button>
+      <button type="button" role="tab" id="tabRsvp" aria-selected="false" aria-controls="paneRsvp">RSVPs</button>
+    </div>
+    <div class="pane" id="authBox" hidden>
+      <p class="msg" id="modStatus" role="status"></p>
+      <form class="pane" id="modAuth" novalidate hidden>
+        <div class="field">
+          <label for="modEmail">Couple's email</label>
+          <input id="modEmail" type="email" autocomplete="username" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="modPass">Password</label>
+          <input id="modPass" type="password" autocomplete="current-password">
+        </div>
+        <button class="btn" type="submit" id="modSignIn">Sign in</button>
+      </form>
     </div>
 
     <div class="pane" id="paneLinks" role="tabpanel" aria-labelledby="tabLinks">
@@ -467,19 +526,7 @@ main { padding-bottom: 2rem; }
     </div>
 
     <div class="pane" id="paneGal" role="tabpanel" aria-labelledby="tabGal" hidden>
-      <p class="help">Photos and videos from guests wait here until you approve them. After the wedding weekend the invitation changes into the gallery by itself, 24 hours after the ceremony starts. To see the gallery now, open the invitation address followed by <b>#gallery</b>.</p>
-      <p class="msg" id="modStatus" role="status"></p>
-      <form class="pane" id="modAuth" novalidate hidden>
-        <div class="field">
-          <label for="modEmail">Couple's email</label>
-          <input id="modEmail" type="email" autocomplete="username" inputmode="email">
-        </div>
-        <div class="field">
-          <label for="modPass">Password</label>
-          <input id="modPass" type="password" autocomplete="current-password">
-        </div>
-        <button class="btn" type="submit" id="modSignIn">Sign in</button>
-      </form>
+      <p class="help">Photos and videos from guests wait here until you approve them. The invitation changes into the gallery by itself when the date turns to the next day after the wedding (midnight, Nigeria time). To see the gallery now, open the invitation address followed by <b>#gallery</b>.</p>
       <div class="pane" id="modPanel" hidden>
         <div class="mod-head">
           <h2 id="pendCount">Waiting for approval</h2>
@@ -492,6 +539,18 @@ main { padding-bottom: 2rem; }
         <div class="mod-list" id="pendList"></div>
         <h2>Already showing</h2>
         <div class="mod-list" id="liveList"></div>
+      </div>
+    </div>
+    <div class="pane" id="paneRsvp" role="tabpanel" aria-labelledby="tabRsvp" hidden>
+      <p class="help">Every reply from the RSVP form appears here. A guest who replies again with the same phone number updates their earlier reply.</p>
+      <div class="pane" id="rsvpPanel" hidden>
+        <p class="rsvp-stats" id="rsvpStats"></p>
+        <div class="link-actions">
+          <button class="btn ghost" id="rsvpCopy" type="button">Copy the list</button>
+          <button class="btn ghost" id="rsvpRefresh" type="button">Refresh</button>
+          <button class="btn ghost" id="rsvpOut" type="button">Sign out</button>
+        </div>
+        <div class="mod-list" id="rsvpList"></div>
       </div>
     </div>
   </div>
@@ -535,7 +594,7 @@ main { padding-bottom: 2rem; }
       { n: "White", c: "#FFFFFF" }
     ],
     music: "",                                /* web address or file of an MP3; leave empty for no music */
-    galleryAfterHours: 24,                    /* the invitation becomes the gallery this many hours after dateISO */
+    coupleWhatsApp: "",                       /* the couple's WhatsApp number with country code, digits only, e.g. 2348012345678 */
     supabase: { url: "", anonKey: "", bucket: "wedding-gallery", maxVideoMB: 50 },   /* see SETUP.md */
     inviteUrl: "",                            /* leave empty: the guest-link page fills in this page's own address */
     draftNotes: false                         /* set to false to hide the dashed draft notes */
@@ -563,7 +622,8 @@ main { padding-bottom: 2rem; }
   }
   var hash = location.hash.replace(/^#/, "");
   var isCouple = hash === "couple";
-  var galleryAt = new Date(CONFIG.dateISO).getTime() + CONFIG.galleryAfterHours * 3600000;
+  var ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(CONFIG.dateISO)).split("-");
+  var galleryAt = Date.UTC(+ymd[0], +ymd[1] - 1, +ymd[2] + 1) - 3600000;   /* midnight at the start of the next day in Nigeria (UTC+1) */
   var isGallery = hash === "gallery" || Date.now() >= galleryAt;
   var guest = parseGuest(hash);
   var coupleNames = CONFIG.bride + " & " + CONFIG.partner;
@@ -727,6 +787,8 @@ main { padding-bottom: 2rem; }
       '<path d="M50 38 C 56 60, 52 66, 46 74 C 36 100, 24 126, 18 148 L 82 148 C 76 126, 66 100, 62 74 C 58 66, 56 60, 62 38 Z" fill="#E4B7B6" stroke="#A8646C" stroke-width="1.5"/><path d="M50 38 L56 52 L62 38" fill="none" stroke="#A8646C" stroke-width="1.2"/><path d="M46 74 Q 54 80 62 74" fill="none" stroke="#A8646C" stroke-width="1.2"/>' +
       '<path d="M102 26 L168 26 L172 38 L176 150 L98 150 L98 38 Z" fill="#8A6347" stroke="#5A3B28" stroke-width="1.5"/><path d="M137 26 L137 150 M102 26 L124 74 L137 150 M172 26 L150 74 L137 150" fill="none" stroke="#5A3B28" stroke-width="1.2"/><circle cx="130" cy="102" r="2.6" fill="#C9A45C"/><circle cx="130" cy="122" r="2.6" fill="#C9A45C"/>' +
       rose(100, 140, 8, "ivory") + leaf(96, 148, 200, 16, 4);
+    $("#artRsvp").innerHTML = '<ellipse cx="90" cy="146" rx="62" ry="7" fill="#E9DAB6"/><rect x="28" y="50" width="124" height="86" rx="6" fill="#FFFBF1" stroke="#C9A45C" stroke-width="2"/><path d="M28 54 L90 102 L152 54" fill="#F3E3BE" stroke="#C9A45C" stroke-width="2"/><path d="M30 132 L74 92 M150 132 L106 92" stroke="#E3C27A" stroke-width="1.5" fill="none"/>' +
+      leaf(70, 104, -150, 22, 6) + leaf(110, 104, -30, 22, 6) + rose(90, 104, 15, "dusty") + rose(66, 112, 8, "ivory") + rose(114, 112, 8, "champagne");
     $("#bowStack").innerHTML = '<span class="bow-half l">' + BOW_SVG + '</span><span class="bow-half r">' + BOW_SVG.replace(/id="chif2?"/g, function (m) { return m.replace('"', '"b'); }).replace(/url\(#chif(2?)\)/g, "url(#bchif$1)") + "</span>";
   }
   function drawArt() {
@@ -737,7 +799,7 @@ main { padding-bottom: 2rem; }
       var el = $(p[0]), w = el.offsetWidth || 90, h = Math.max(400, el.offsetHeight || 700);
       el.innerHTML = roseStrip(w, h, p[1], p[2]);
     });
-    [["#edgeV", "r", 3], ["#edgeS", "l", 4], ["#edgeD", "r", 5]].forEach(function (p) { $(p[0]).innerHTML = edgeSpray(64, 260, p[2], p[1]); });
+    [["#edgeV", "r", 3], ["#edgeS", "l", 4], ["#edgeD", "r", 5], ["#edgeR", "l", 7]].forEach(function (p) { $(p[0]).innerHTML = edgeSpray(64, 260, p[2], p[1]); });
   }
 
   /* ===== Fill the page ===== */
@@ -1061,9 +1123,9 @@ main { padding-bottom: 2rem; }
       [].forEach.call(sec.querySelectorAll(".edge"), function (e) { mark(e, "sr-fade", 0.2); });
       [].forEach.call(sec.querySelector(".sec-in").children, function (c) {
         var lag = Math.min(i * 0.12, 0.5);
-        if (c.matches("ul, #count")) {
-          var events = c.classList.contains("events");
-          [].forEach.call(c.children, function (li, k) { mark(li, events ? "" : "sr-pop", Math.min(k * 0.12, 0.5)); });
+        if (c.matches("ul, #count, form")) {
+          var plain = c.classList.contains("events") || c.tagName === "FORM";
+          [].forEach.call(c.children, function (li, k) { mark(li, plain ? "" : "sr-pop", Math.min(k * 0.12, 0.6)); });
         } else if (c.matches("svg.art")) mark(c, "sr-art", lag);
         else if (c.matches("h2, .sub, p.body")) words(c, lag);
         else mark(c, "", lag);
@@ -1281,11 +1343,15 @@ main { padding-bottom: 2rem; }
     base.addEventListener("change", function () { try { localStorage.setItem("invite-base", base.value.trim()); } catch (e) {} });
 
     function tab(which) {
-      var links = which === "links";
-      $("#paneLinks").hidden = !links; $("#paneGal").hidden = links;
-      $("#tabLinks").setAttribute("aria-selected", links); $("#tabGal").setAttribute("aria-selected", !links);
-      if (!links) initModeration();
+      [["links", "Links"], ["gal", "Gal"], ["rsvp", "Rsvp"]].forEach(function (k) {
+        var on = k[0] === which;
+        $("#pane" + k[1]).hidden = !on; $("#tab" + k[1]).setAttribute("aria-selected", on);
+      });
+      $("#authBox").hidden = which === "links";
+      if (which === "gal") gate("gal", "Sign in with the couple's email to approve photos and videos.");
+      if (which === "rsvp") gate("rsvp", "Sign in with the couple's email to see the RSVPs.");
     }
+    $("#tabRsvp").addEventListener("click", function () { tab("rsvp"); });
     $("#tabLinks").addEventListener("click", function () { tab("links"); });
     $("#tabGal").addEventListener("click", function () { tab("gal"); });
 
@@ -1357,12 +1423,41 @@ main { padding-bottom: 2rem; }
     });
   }
 
-  var modStarted = false;
-  function initModeration() {
-    if (modStarted) return; modStarted = true;
-    var status = $("#modStatus"), auth = $("#modAuth"), panel = $("#modPanel");
-    if (!sbOn) { status.textContent = "The gallery storage is not connected yet. Follow SETUP.md, then add the project address and key to the settings."; return; }
-    function showAuth(text) { panel.hidden = true; auth.hidden = false; status.textContent = text || "Sign in with the couple's email to approve photos and videos."; }
+  /* ===== Couple's corner: sign-in shared by the gallery and RSVP tabs ===== */
+  var authReady = false, afterAuth = null, galLoad = null, rsvpLoad = null;
+  function showAuth(text) {
+    $("#modPanel").hidden = true; $("#rsvpPanel").hidden = true;
+    $("#modAuth").hidden = false; $("#modStatus").textContent = text || "Sign in with the couple's email.";
+  }
+  function authFail(e) {
+    if (e && (e.status === 401 || e.status === 403)) { setToken(""); showAuth("Your sign-in has ended. Please sign in again."); }
+    else $("#modStatus").textContent = "Something went wrong. Check your connection and try again.";
+  }
+  function signOut() { setToken(""); showAuth("You are signed out."); }
+  function gate(which, text) {
+    var status = $("#modStatus"), auth = $("#modAuth");
+    if (!authReady) {
+      authReady = true;
+      auth.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var em = $("#modEmail").value.trim(), pw = $("#modPass").value;
+        if (!em || !pw) { status.textContent = "Type the couple's email and password."; return; }
+        status.textContent = "Signing in...";
+        api("/auth/v1/token?grant_type=password", { method: "POST", json: { email: em, password: pw } }).then(function (r) {
+          if (!r || !r.access_token) throw new Error("no token");
+          setToken(r.access_token); $("#modPass").value = ""; auth.hidden = true; if (afterAuth) afterAuth();
+        }).catch(function (er) { status.textContent = er.status === 400 ? "That email or password is not right." : "Could not sign in. Check your connection and try again."; });
+      });
+    }
+    $("#modPanel").hidden = true; $("#rsvpPanel").hidden = true;
+    if (!sbOn) { auth.hidden = true; status.textContent = "Online storage is not connected yet. Follow SETUP.md, then add the project address and key to the settings."; afterAuth = null; return; }
+    if (which === "gal") { if (!galLoad) galLoad = galInit(); afterAuth = galLoad; }
+    else { if (!rsvpLoad) rsvpLoad = rsvpInit(); afterAuth = rsvpLoad; }
+    if (getToken()) { auth.hidden = true; afterAuth(); } else showAuth(text);
+  }
+
+  function galInit() {
+    var status = $("#modStatus"), panel = $("#modPanel");
     function row(p, pending) {
       var r = mk("div", "mod-row"), t = mediaNode(p, false); t.className = "thumb";
       if (t.tagName === "VIDEO") t.controls = false;
@@ -1375,10 +1470,6 @@ main { padding-bottom: 2rem; }
       var dl = mk("button", "btn ghost", "Delete"); dl.type = "button"; dl.addEventListener("click", function () { remove(p); }); act.appendChild(dl);
       m.appendChild(act); r.appendChild(t); r.appendChild(m); return r;
     }
-    function fail(e) {
-      if (e && (e.status === 401 || e.status === 403)) { setToken(""); showAuth("Your sign-in has ended. Please sign in again."); }
-      else status.textContent = "Something went wrong. Check your connection and try again.";
-    }
     function load() {
       var t = getToken();
       status.textContent = "Loading...";
@@ -1387,42 +1478,120 @@ main { padding-bottom: 2rem; }
         api("/rest/v1/posts?select=*&approved=eq.true&order=created_at.desc&limit=60", {}, t)
       ]).then(function (res) {
         var pend = res[0] || [], live = res[1] || [], pl = $("#pendList"), ll = $("#liveList");
-        auth.hidden = true; panel.hidden = false; status.textContent = "";
+        $("#modAuth").hidden = true; panel.hidden = false; status.textContent = "";
         $("#pendCount").textContent = pend.length ? pend.length + " waiting for approval" : "Nothing waiting for approval";
         $("#approveAll").hidden = !pend.length;
         pl.textContent = ""; ll.textContent = "";
         pend.forEach(function (p) { pl.appendChild(row(p, true)); });
         live.forEach(function (p) { ll.appendChild(row(p, false)); });
         if (!live.length) ll.appendChild(mk("p", "mod-empty", "Nothing is showing in the gallery yet."));
-      }).catch(fail);
+      }).catch(authFail);
     }
     function approve(ids) {
       Promise.all(ids.map(function (id) {
         return api("/rest/v1/posts?id=eq." + encodeURIComponent(id), { method: "PATCH", json: { approved: true }, headers: { Prefer: "return=minimal" } }, getToken());
-      })).then(load).catch(fail);
+      })).then(load).catch(authFail);
     }
     function remove(p) {
       var t = getToken();
       api("/storage/v1/object/" + BUCKET + "/" + p.path, { method: "DELETE" }, t).catch(function (e) { if (e.status === 401 || e.status === 403) throw e; })
         .then(function () { return api("/rest/v1/posts?id=eq." + encodeURIComponent(p.id), { method: "DELETE" }, t); })
-        .then(load).catch(fail);
+        .then(load).catch(authFail);
     }
     $("#approveAll").addEventListener("click", function () {
-      api("/rest/v1/posts?select=id&approved=eq.false", {}, getToken()).then(function (rows) { approve((rows || []).map(function (r) { return r.id; })); }).catch(fail);
+      api("/rest/v1/posts?select=id&approved=eq.false", {}, getToken()).then(function (rows) { approve((rows || []).map(function (r) { return r.id; })); }).catch(authFail);
     });
     $("#modRefresh").addEventListener("click", load);
-    $("#modOut").addEventListener("click", function () { setToken(""); showAuth("You are signed out."); });
-    auth.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var em = $("#modEmail").value.trim(), pw = $("#modPass").value;
-      if (!em || !pw) { status.textContent = "Type the couple's email and password."; return; }
-      status.textContent = "Signing in...";
-      api("/auth/v1/token?grant_type=password", { method: "POST", json: { email: em, password: pw } }).then(function (r) {
-        if (!r || !r.access_token) throw new Error("no token");
-        setToken(r.access_token); $("#modPass").value = ""; load();
-      }).catch(function (er) { status.textContent = er.status === 400 ? "That email or password is not right." : "Could not sign in. Check your connection and try again."; });
+    $("#modOut").addEventListener("click", signOut);
+    return load;
+  }
+
+  function rsvpInit() {
+    var status = $("#modStatus"), panel = $("#rsvpPanel"), rows = [];
+    function render() {
+      var yes = rows.filter(function (r) { return r.attending; }), plus = yes.filter(function (r) { return r.plus_one; }).length;
+      $("#rsvpStats").textContent = rows.length ? yes.length + " attending, " + plus + " bringing a plus one, so " + (yes.length + plus) + (yes.length + plus === 1 ? " guest" : " guests") + " expected. " + (rows.length - yes.length) + " cannot come." : "No replies yet.";
+      var list = $("#rsvpList"); list.textContent = "";
+      rows.forEach(function (r) {
+        var d = mk("div", "rsvp-row");
+        d.appendChild(mk("b", "", r.name));
+        d.appendChild(mk("span", "", (r.attending ? "Attending" : "Cannot come") + (r.plus_one ? ", with a plus one" : "") + " · " + new Date(r.updated_at || r.created_at).toLocaleDateString()));
+        var tel = mk("a", "", "+" + r.dial + " " + r.phone); tel.href = "https://wa.me/" + r.dial + r.phone; tel.target = "_blank"; tel.rel = "noopener";
+        d.appendChild(tel);
+        var act = mk("div", "link-actions"), del = mk("button", "btn ghost", "Delete"); del.type = "button";
+        del.addEventListener("click", function () {
+          api("/rest/v1/rsvps?id=eq." + encodeURIComponent(r.id), { method: "DELETE" }, getToken()).then(load).catch(authFail);
+        });
+        act.appendChild(del); d.appendChild(act); list.appendChild(d);
+      });
+    }
+    function load() {
+      status.textContent = "Loading...";
+      api("/rest/v1/rsvps?select=*&order=created_at.desc", {}, getToken()).then(function (r) {
+        rows = r || []; $("#modAuth").hidden = true; panel.hidden = false; status.textContent = ""; render();
+      }).catch(authFail);
+    }
+    $("#rsvpRefresh").addEventListener("click", load);
+    $("#rsvpOut").addEventListener("click", signOut);
+    $("#rsvpCopy").addEventListener("click", function () {
+      var b = $("#rsvpCopy"), text = ["Name\tAttending\tPlus one\tPhone\tCountry"].concat(rows.map(function (r) {
+        return [r.name, r.attending ? "Yes" : "No", r.plus_one ? "Yes" : "No", "+" + r.dial + " " + r.phone, r.country].join("\t");
+      })).join("\n");
+      var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy the list"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { status.textContent = "Your browser blocked copying."; });
+      else status.textContent = "Your browser blocked copying.";
     });
-    if (getToken()) load(); else showAuth();
+    return load;
+  }
+
+  /* ===== RSVP form ===== */
+  var COUNTRIES = "Afghanistan:93;Albania:355;Algeria:213;American Samoa:1684;Andorra:376;Angola:244;Anguilla:1264;Antigua and Barbuda:1268;Argentina:54;Armenia:374;Aruba:297;Australia:61;Austria:43;Azerbaijan:994;Bahamas:1242;Bahrain:973;Bangladesh:880;Barbados:1246;Belarus:375;Belgium:32;Belize:501;Benin:229;Bermuda:1441;Bhutan:975;Bolivia:591;Bosnia and Herzegovina:387;Botswana:267;Brazil:55;British Virgin Islands:1284;Brunei:673;Bulgaria:359;Burkina Faso:226;Burundi:257;Cambodia:855;Cameroon:237;Canada:1;Cape Verde:238;Cayman Islands:1345;Central African Republic:236;Chad:235;Chile:56;China:86;Colombia:57;Comoros:269;Congo (Republic):242;Congo (DR):243;Cook Islands:682;Costa Rica:506;Côte d'Ivoire:225;Croatia:385;Cuba:53;Curaçao:599;Cyprus:357;Czechia:420;Denmark:45;Djibouti:253;Dominica:1767;Dominican Republic:1809;Ecuador:593;Egypt:20;El Salvador:503;Equatorial Guinea:240;Eritrea:291;Estonia:372;Eswatini:268;Ethiopia:251;Falkland Islands:500;Faroe Islands:298;Fiji:679;Finland:358;France:33;French Guiana:594;French Polynesia:689;Gabon:241;Gambia:220;Georgia:995;Germany:49;Ghana:233;Gibraltar:350;Greece:30;Greenland:299;Grenada:1473;Guadeloupe:590;Guam:1671;Guatemala:502;Guinea:224;Guinea-Bissau:245;Guyana:592;Haiti:509;Honduras:504;Hong Kong:852;Hungary:36;Iceland:354;India:91;Indonesia:62;Iran:98;Iraq:964;Ireland:353;Israel:972;Italy:39;Jamaica:1876;Japan:81;Jordan:962;Kazakhstan:7;Kenya:254;Kiribati:686;Kosovo:383;Kuwait:965;Kyrgyzstan:996;Laos:856;Latvia:371;Lebanon:961;Lesotho:266;Liberia:231;Libya:218;Liechtenstein:423;Lithuania:370;Luxembourg:352;Macau:853;Madagascar:261;Malawi:265;Malaysia:60;Maldives:960;Mali:223;Malta:356;Marshall Islands:692;Martinique:596;Mauritania:222;Mauritius:230;Mexico:52;Micronesia:691;Moldova:373;Monaco:377;Mongolia:976;Montenegro:382;Montserrat:1664;Morocco:212;Mozambique:258;Myanmar:95;Namibia:264;Nauru:674;Nepal:977;Netherlands:31;New Caledonia:687;New Zealand:64;Nicaragua:505;Niger:227;Nigeria:234;North Korea:850;North Macedonia:389;Norway:47;Oman:968;Pakistan:92;Palau:680;Palestine:970;Panama:507;Papua New Guinea:675;Paraguay:595;Peru:51;Philippines:63;Poland:48;Portugal:351;Puerto Rico:1787;Qatar:974;Réunion:262;Romania:40;Russia:7;Rwanda:250;Saint Kitts and Nevis:1869;Saint Lucia:1758;Saint Vincent and the Grenadines:1784;Samoa:685;San Marino:378;São Tomé and Príncipe:239;Saudi Arabia:966;Senegal:221;Serbia:381;Seychelles:248;Sierra Leone:232;Singapore:65;Sint Maarten:1721;Slovakia:421;Slovenia:386;Solomon Islands:677;Somalia:252;South Africa:27;South Korea:82;South Sudan:211;Spain:34;Sri Lanka:94;Sudan:249;Suriname:597;Sweden:46;Switzerland:41;Syria:963;Taiwan:886;Tajikistan:992;Tanzania:255;Thailand:66;Timor-Leste:670;Togo:228;Tonga:676;Trinidad and Tobago:1868;Tunisia:216;Turkey:90;Turkmenistan:993;Turks and Caicos Islands:1649;Tuvalu:688;Uganda:256;Ukraine:380;United Arab Emirates:971;United Kingdom:44;United States:1;Uruguay:598;Uzbekistan:998;US Virgin Islands:1340;Vanuatu:678;Vatican City:379;Venezuela:58;Vietnam:84;Yemen:967;Zambia:260;Zimbabwe:263";
+  function initRsvp() {
+    var form = $("#rsvpForm"), sel = $("#rCountry"), msg = $("#rMsg"), wa = $("#rWa"), btn = $("#rSend"), plus = $("#rPlus");
+    var all = COUNTRIES.split(";").map(function (x) { var i = x.lastIndexOf(":"); return { n: x.slice(0, i), d: x.slice(i + 1) }; });
+    var ng = all.filter(function (c) { return c.n === "Nigeria"; })[0];
+    var list = [ng].concat(all.filter(function (c) { return c !== ng; }));   /* Nigeria first, the rest A to Z */
+    list.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c.n + " (+" + c.d + ")"; sel.appendChild(o); });
+    if (guest && guest.name) $("#rName").value = guest.name;
+
+    function syncPlus() {
+      var no = form.elements.rAtt.value === "no";
+      plus.disabled = no; if (no) plus.checked = false;
+    }
+    [].forEach.call(form.elements.rAtt, function (r) { r.addEventListener("change", syncPlus); });
+
+    function whatsappText(name, yes, withPlus, phone) {
+      return "RSVP for the wedding of " + coupleNames + " (" + CONFIG.dateLabel + ")\n" +
+        "Name: " + name + "\nAttending: " + (yes ? "Yes" : "No") + "\nPlus one: " + (withPlus ? "Yes" : "No") + "\nPhone: " + phone;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#rName").value.trim().replace(/\s+/g, " "), att = form.elements.rAtt.value;
+      wa.hidden = true;
+      if (!name) { msg.textContent = "Please type your full name."; $("#rName").focus(); return; }
+      if (!att) { msg.textContent = "Please choose whether you will be attending."; form.elements.rAtt[0].focus(); return; }
+      var c = list[+sel.value], raw = $("#rPhone").value.replace(/[^\d+]/g, ""), digits = raw.replace(/\D/g, "");
+      if (raw.charAt(0) === "+") {
+        if (digits.indexOf(c.d) !== 0) { msg.textContent = "That number starts with a different country code. Choose the matching country."; sel.focus(); return; }
+        digits = digits.slice(c.d.length);
+      }
+      digits = digits.replace(/^0+/, "");   /* 0801... becomes 801... */
+      if (digits.length < 6 || digits.length > 13) { msg.textContent = "Please check your phone number. Type it without the country code."; $("#rPhone").focus(); return; }
+      var yes = att === "yes", withPlus = yes && plus.checked, shown = "+" + c.d + " " + digits, first = name.split(" ")[0];
+      var link = CONFIG.coupleWhatsApp ? "https://wa.me/" + CONFIG.coupleWhatsApp.replace(/\D/g, "") + "?text=" + encodeURIComponent(whatsappText(name, yes, withPlus, shown)) : "";
+      if (!sbOn && !link) { msg.textContent = "Replies are not switched on yet. Please check back soon."; return; }
+      function done(saved) {
+        if (link) { wa.href = link; wa.hidden = false; }
+        msg.textContent = (saved ? (yes ? "Thank you, " + first + "! We cannot wait to celebrate with you." : "Thank you, " + first + ". You will be missed.") + " Your reply is saved." : "Almost done, " + first + ".") +
+          (link ? (saved ? " You can also" : " Tap the button below to") + " send it to the couple on WhatsApp." : "");
+      }
+      if (!sbOn) { done(false); return; }
+      btn.disabled = true; msg.textContent = "Sending...";
+      api("/rest/v1/rpc/submit_rsvp", { method: "POST", json: { p_name: name, p_attending: yes, p_country: c.n, p_dial: c.d, p_phone: digits, p_plus_one: withPlus } })
+        .then(function () { done(true); })
+        .catch(function () { if (link) { done(false); msg.textContent = "Your reply could not be saved just now. Tap the button below to send it to the couple on WhatsApp."; } else msg.textContent = "Something went wrong. Please check your connection and try again."; })
+        .then(function () { btn.disabled = false; });
+    });
   }
 
   /* ===== Start ===== */
@@ -1434,6 +1603,7 @@ main { padding-bottom: 2rem; }
   fillIllustrations();
   tick(); setInterval(tick, 1000);
   drawArt();
+  initRsvp();
   prepReveal();
   var resizeT;
   window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { drawArt(); if (!finished) setup(); }, 200); });
@@ -1454,5 +1624,4 @@ main { padding-bottom: 2rem; }
 })();
 </script>
 
-</body>
-</html>
+</body></html>

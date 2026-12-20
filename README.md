@@ -8,4 +8,5 @@ A single-page wedding invitation for 20 March 2027 in Owerri, Imo State, Nigeria
 
 ## Gallery and guest messages
 - Open the site address followed by `#couple` to make personal links for guests or groups, and to approve gallery posts.
-- 24 hours after the ceremony starts, the invitation turns into a photo and video gallery. See `SETUP.md` to switch the gallery on.
+- At midnight (Nigeria time) after the wedding day, the invitation turns into a photo and video gallery. See `SETUP.md` to switch the gallery on.
+- The RSVP section saves replies (name, attending, phone with country code, plus one). The couple reads them in `#couple` under RSVPs.

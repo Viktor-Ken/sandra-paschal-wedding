@@ -32,7 +32,9 @@ The anon key is meant to be public. The rules in the setup script are what keep 
 - Upload a photo with the wedding code, then open `#couple`, choose **Gallery posts**, sign in, and approve it.
 
 ## Good to know
-- The invitation changes into the gallery 24 hours after the ceremony start time in `dateISO`.
+- The invitation changes into the gallery at midnight (Nigeria time) when the date becomes the day after the wedding.
+- RSVP replies are saved in the same project. Only the couple can read them: open `#couple`, choose **RSVPs**, and sign in. The setup script also covers RSVPs, and it is safe to run again if you already ran it.
+- To let guests send their RSVP to the couple on WhatsApp too, put the couple's number in `coupleWhatsApp` in `index.html` (digits only, with country code, for example `2348012345678`).
 - Guests need the wedding code to post. Posts only show after the couple approves them.
 - Free Supabase projects pause after a week with no activity. If the gallery shows an error, open the project in Supabase and press **Restore**. Visiting the gallery now and then keeps it awake, or the paid plan avoids pausing.
 - The free plan holds 1 GB. Photos are shrunk before upload. Videos can be up to 50 MB each.
