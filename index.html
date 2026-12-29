@@ -38,6 +38,13 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.start-gate { position: fixed; inset: 0; z-index: 300; display: grid; align-content: center; justify-items: center; gap: .5rem; width: 100%; border: 0; padding: 1rem; cursor: pointer; font: inherit; color: #3A2C1D; background: radial-gradient(ellipse at 50% 40%, #FFFBF0, #F3E7C8 75%); transition: opacity .8s ease; -webkit-tap-highlight-color: transparent; }
+.start-gate.off { opacity: 0; pointer-events: none; }
+.sg-ring { width: 5.4rem; height: 5.4rem; border-radius: 50%; display: grid; place-items: center; color: #8A6528; border: 1.5px solid #B08432; box-shadow: 0 0 0 0 rgba(176,132,50,.45); animation: sgPulse 2.4s ease-out infinite; margin-bottom: .8rem; }
+.sg-t { font: 500 1.9rem/1.2 var(--serif); }
+.sg-s { font: italic 400 1.05rem/1.4 var(--serif); color: #6F5D45; }
+.start-gate:focus-visible { outline: 2px solid #B08432; outline-offset: -8px; }
+@keyframes sgPulse { 0% { box-shadow: 0 0 0 0 rgba(176,132,50,.45); } 70%, 100% { box-shadow: 0 0 0 1.6rem rgba(176,132,50,0); } }
 html.locked, html.locked body { overflow: hidden; height: 100%; }
 body { background: var(--paper); color: var(--ink); font: 300 1rem/1.65 var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
@@ -370,6 +377,11 @@ main { padding-bottom: 2rem; }
 
 </style>
 
+<button class="start-gate" id="startGate" type="button" hidden aria-label="Tap to begin. Sound will play.">
+  <span class="sg-ring"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></svg></span>
+  <span class="sg-t">Tap to begin</span>
+  <span class="sg-s">Sound on, for the full invitation</span>
+</button>
 <div class="intro" id="intro" role="dialog" aria-label="Wedding invitation">
   <div class="reveal"></div>
   <div class="door left" id="doorL"><div class="door-art" id="artL"></div><div class="band"></div></div>
@@ -1105,7 +1117,7 @@ main { padding-bottom: 2rem; }
       try { $("#names").focus({ preventScroll: true }); } catch (e) {}
     }, reduce ? 50 : 3000);
     setTimeout(runReveal, 3200);   /* safety: make sure the page content is switched on even if the first call was missed */
-    if (audio) audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {});
+    if (audio && audio.paused && audio.currentTime === 0) audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {});   /* fallback if it did not start at the first tap */
   }
 
   /* ===== Music ===== */
@@ -1763,12 +1775,23 @@ main { padding-bottom: 2rem; }
     if (reduce) { $("#rose").style.display = "none"; finishIntro(); }
     else { t0 = performance.now(); raf = requestAnimationFrame(frame); }
   }
-  var started = false;
-  function go() { if (started) return; started = true; begin(); }
+  /* With music, a first tap starts the song from its beginning and the rose forms at the same moment. */
+  var started = false, fontsReady = false, gestured = !audio, gate = $("#startGate");
+  function go() { if (started || !fontsReady || !gestured) return; started = true; begin(); }
+  function fontsOk() { fontsReady = true; go(); }
+  if (audio && gate) {
+    gate.hidden = false;
+    gate.addEventListener("click", function () {
+      if (gestured) return; gestured = true;
+      try { audio.currentTime = 0; audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {}); } catch (e) {}
+      gate.classList.add("off"); setTimeout(function () { gate.hidden = true; }, 900);
+      go();
+    });
+  }
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('italic 700 80px "Playfair Display"')]).then(go, go);
-    setTimeout(go, 2500);
-  } else go();
+    Promise.all([document.fonts.load('italic 700 80px "Playfair Display"')]).then(fontsOk, fontsOk);
+    setTimeout(fontsOk, 2500);
+  } else fontsOk();
 })();
 </script>
 
