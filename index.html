@@ -262,6 +262,16 @@ main { padding-bottom: 2rem; }
 .r-card .ev-h { font: 500 1.65rem/1.12 var(--serif); }
 .r-card .ev-d { font: italic 400 1rem/1.35 var(--serif); color: #6F5D45; }
 .r-card .ev-o { width: 3rem; height: 1px; background: linear-gradient(90deg, transparent, #B08432, transparent); margin-block: .1rem; }
+.zoom { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: rgba(34, 24, 12, .78); opacity: 0; transition: opacity .35s ease; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.zoom.on { opacity: 1; }
+.zoom .r-card { position: relative; inset: auto; opacity: 1; transform: scale(.55); transition: transform .5s cubic-bezier(.2,1.2,.4,1); width: min(88vw, 24rem); height: min(74vh, 32rem); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.zoom.on .r-card { transform: none; }
+.zoom .r-card.ev { height: auto; min-height: 20rem; }
+.zoom .ev-in { padding: 2rem 1.6rem; gap: .6rem; }
+.zoom .ev-t { font-size: .85rem; }
+.zoom .ev-h { font-size: 2.4rem; }
+.zoom .ev-d { font-size: 1.3rem; }
+.zoom .ph-label { font-size: .8rem; }
 .caps-h { text-transform: uppercase; letter-spacing: .16em; font-size: clamp(1.9rem, 8.4vw, 2.7rem) !important; }
 /* ===== Scroll reveal: content eases in as it reaches the screen, and out again when you scroll back up ===== */
 .note-for-you[hidden], .ph-tag[hidden] { display: none; }
@@ -1713,6 +1723,19 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
   }
 
   /* ===== Rotating slides (3D ring that turns by itself and can be swiped) ===== */
+  function zoomCard(card) {
+    if (document.querySelector(".zoom")) return;
+    var z = mk("div", "zoom"), c = card.cloneNode(true);
+    c.removeAttribute("style"); c.classList.remove("front");
+    if (card.style.getPropertyValue("--g")) c.style.setProperty("--g", card.style.getPropertyValue("--g"));
+    var band = card.querySelector(".band"); if (band) c.querySelector(".band").style.setProperty("--bc", band.style.getPropertyValue("--bc"));
+    z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Enlarged view. Tap to close.");
+    z.appendChild(c); document.body.appendChild(z);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { z.classList.add("on"); }); });
+    function close() { document.removeEventListener("keydown", key); z.classList.remove("on"); setTimeout(function () { if (z.parentNode) z.parentNode.removeChild(z); }, 380); }
+    function key(e) { if (e.key === "Escape") close(); }
+    z.addEventListener("click", close); document.addEventListener("keydown", key);
+  }
   function makeRing(host, cards, dir) {
     if (!host) return;
     var wrap = mk("div", "ring-wrap"), ring = mk("div", "ring");
@@ -1739,14 +1762,16 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     }
     function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
     function stop() { running = false; }
-    wrap.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; lastT = performance.now(); vel = 0; try { wrap.setPointerCapture(e.pointerId); } catch (x) {} });
+    var tapCard = null, downX = 0, downY = 0, moved = 0;
+    wrap.addEventListener("pointerdown", function (e) { tapCard = e.target.closest ? e.target.closest(".r-card") : null; downX = e.clientX; downY = e.clientY; moved = 0; dragging = true; lastX = e.clientX; lastT = performance.now(); vel = 0; try { wrap.setPointerCapture(e.pointerId); } catch (x) {} });
     wrap.addEventListener("pointermove", function (e) {
       if (!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - downX), Math.abs(e.clientY - downY));
       var now = performance.now(), dx = e.clientX - lastX, dtm = Math.max(1, now - lastT);
       angle += dx * .45; vel = (dx * .45) / (dtm / 1000); vel = Math.max(-240, Math.min(240, vel));
       lastX = e.clientX; lastT = now; paint();
     });
-    function up() { dragging = false; }
+    function up(e) { dragging = false; if (e && e.type === "pointerup" && tapCard && moved < 8) zoomCard(tapCard); tapCard = null; }
     wrap.addEventListener("pointerup", up); wrap.addEventListener("pointercancel", up);
     paint();
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0 }).observe(wrap);
