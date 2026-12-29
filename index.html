@@ -199,6 +199,70 @@ main { padding-bottom: 2rem; }
 .link-row input { font: inherit; font-size: .85rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem; width: 100%; min-width: 0; }
 .link-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .msg { color: var(--muted); font-size: .9rem; min-height: 1.3em; }
+/* ===== Date scroll ===== */
+.scroll { --p: 0; --full: 17.5rem; --dy: 0px; width: min(100%, 21rem); margin-top: .8rem; position: relative; display: grid; justify-items: center; }
+.sc-top, .sc-roll { position: relative; width: 100%; z-index: 2; }
+.sc-top { height: 1.1rem; display: flex; align-items: center; justify-content: center; }
+.sc-top .rod { flex: 1; height: .7rem; border-radius: 99px; background: linear-gradient(180deg, #9A6B45, #6B4630 55%, #4A2E1D); box-shadow: 0 2px 4px rgba(60,40,20,.35); }
+.sc-top .knob { width: 1.05rem; height: 1.05rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F1D88F, #B08432 65%, #7C5A1E); box-shadow: 0 1px 3px rgba(60,40,20,.4); flex: none; }
+.sc-sheet { width: calc(100% - 1.6rem); height: calc(var(--p) * var(--full)); overflow: hidden; position: relative; z-index: 1;
+  background: linear-gradient(90deg, rgba(120,80,20,.16), rgba(255,255,255,0) 7%, rgba(255,255,255,0) 93%, rgba(120,80,20,.16)), linear-gradient(180deg, #FBF1D6, #F3E2B4);
+  border-inline: 1px solid rgba(130,95,40,.35); box-shadow: inset 0 10px 12px -8px rgba(90,60,20,.35); }
+.sc-paper { height: var(--full); display: grid; align-content: center; justify-items: center; gap: .1rem; padding: 1rem 1.2rem; color: #3A2C1D; }
+.sc-paper p { margin: 0; }
+.sc-wk { font: 500 .72rem/1.4 var(--text); letter-spacing: .32em; text-transform: uppercase; color: #6F5D45; }
+.sc-day { font: 400 clamp(5rem, 28vw, 6.6rem)/1 var(--name); color: #8A6528; }
+.sc-mon { font: 500 2rem/1.1 var(--serif); }
+.sc-yr { font: 500 1.05rem/1.4 var(--text); letter-spacing: .4em; color: #6F5D45; margin-left: .4em; }
+.sc-orn { width: 5.5rem; height: 1px; background: linear-gradient(90deg, transparent, #B08432, transparent); margin: .8rem 0 .5rem; position: relative; }
+.sc-orn::after { content: ""; position: absolute; left: 50%; top: 50%; width: .5rem; height: .5rem; background: #B08432; transform: translate(-50%, -50%) rotate(45deg); }
+.sc-place { font: italic 400 1.05rem/1.4 var(--serif); color: #6F5D45; }
+.scroll.open .sc-day { animation: dayPop 1s .15s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes dayPop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.sc-roll { height: 2.5rem; margin-top: -.1rem; }
+.sc-roll .cyl { position: absolute; inset: .2rem .3rem; border-radius: 99px; background: linear-gradient(180deg, #FFF8E2 0%, #F3E2B4 38%, #D9BE82 78%, #B99655); box-shadow: 0 6px 10px rgba(60,40,20,.28), inset 0 -2px 3px rgba(120,80,20,.35); }
+.sc-roll .cap { position: absolute; top: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: radial-gradient(circle, #E6CC8C 0 12%, #C9A24A 13% 18%, #EBD59B 19% 30%, #C9A24A 31% 36%, #F3E2B4 37% 50%, #B99655 51% 56%, #E9D29A 57% 100%); box-shadow: 0 2px 5px rgba(60,40,20,.4); border: 1px solid rgba(124,90,30,.55); }
+.sc-roll .cap.l { left: -.9rem; } .sc-roll .cap.r { right: -.9rem; }
+.ribbon { position: absolute; left: 50%; top: .05rem; bottom: .05rem; width: 1.5rem; margin-left: -.75rem; border-radius: 3px; background: linear-gradient(90deg, #E9A8BC, #F6CAD6 40%, #E9A8BC); box-shadow: 0 0 3px rgba(60,40,20,.3); transform-origin: center; opacity: calc(1 - var(--p) * 2.4); transform: scaleY(calc(1 + var(--p) * .6)); }
+.pull { position: absolute; right: 12%; top: 1.9rem; width: 2.8rem; padding: 0 .4rem; border: 0; background: none; cursor: grab; display: grid; justify-items: center; touch-action: none; transform-origin: top center; animation: swing 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.pull::before { content: ""; position: absolute; inset: -.4rem -.2rem; }
+.pull:active { cursor: grabbing; }
+.pull .cord { width: 5px; height: calc(2.6rem + var(--dy)); border-radius: 3px; background: repeating-linear-gradient(160deg, #C9A24A 0 3px, #8A6528 3px 6px); box-shadow: 0 1px 2px rgba(60,40,20,.35); transition: height .55s cubic-bezier(.3,1.7,.5,1); }
+.pull .tassel { width: 1.7rem; height: 3.3rem; margin-top: -2px; filter: drop-shadow(0 2px 2px rgba(60,40,20,.35)); }
+.scroll.drag .pull .cord { transition: none; }
+.scroll.drag .pull, .scroll.open .pull { animation: none; }
+.pull:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+@keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.hint { font: italic 400 1rem/1.4 var(--serif); color: var(--muted); margin-top: 3.6rem; }
+.scroll { margin-bottom: .2rem; }
+.sr-on .scroll.arrive .sc-roll .cap { animation: capSpin 1.4s cubic-bezier(.2,.8,.3,1) both; }
+.sr-on .scroll.arrive .pull .cord { animation: none; }
+@keyframes capSpin { from { transform: rotate(-540deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.sr-on .scroll.arrive .sc-roll .cyl, .sr-on .scroll.arrive .ribbon { animation: rollIn 1.1s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes rollIn { from { transform: scaleX(.15); opacity: 0; } to { transform: none; } }
+.sr-on .scroll:not(.arrive) .pull { opacity: 0; }
+.sr-on .scroll.arrive .pull { animation: ropeDrop 1.2s .9s cubic-bezier(.3,1.5,.5,1) both, swing 3.2s 2.2s ease-in-out infinite; }
+.sr-on .scroll.arrive.open .pull, .sr-on .scroll.arrive.drag .pull { animation: none; }
+@keyframes ropeDrop { from { transform: translateY(-1.5rem) scaleY(.1); opacity: 0; } to { transform: none; opacity: 1; } }
+/* ===== Rotating slides ===== */
+.ring-host { width: 100%; margin-top: .8rem; }
+.ring-wrap { width: 100vw; margin-inline: calc(50% - 50vw); --cw: 11.2rem; --ch: 15rem; position: relative; height: calc(var(--ch) + 2.2rem); perspective: 1100px; perspective-origin: 50% 40%; touch-action: pan-y; cursor: grab; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.ring-wrap:active { cursor: grabbing; }
+.ring-host.prog .ring-wrap { --cw: 13rem; --ch: 14rem; }
+.ring { position: absolute; left: 50%; top: 1rem; width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2); transform-style: preserve-3d; will-change: transform; }
+.r-card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: .5; transition: opacity .5s ease; border: 1px solid var(--line); box-shadow: 0 10px 22px rgba(60,40,20,.2); background: var(--paper); }
+.r-card.front { opacity: 1; }
+.r-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.r-card.photo { background: var(--g); }
+.r-card .ph-label { position: absolute; left: 0; right: 0; bottom: .8rem; text-align: center; color: rgba(60,40,28,.8); }
+.r-card .band { height: .55rem; background: var(--bc, #BFE3CF); }
+.r-card.ev { display: grid; grid-template-rows: auto 1fr; background: linear-gradient(180deg, #FFFBF0, #F6E9C6); color: #3A2C1D; border: 1px solid rgba(176,132,50,.6); outline: 1px solid rgba(176,132,50,.35); outline-offset: -7px; }
+.r-card .ev-in { display: grid; align-content: center; justify-items: center; gap: .35rem; padding: 1rem 1.3rem; text-align: center; }
+.r-card .ev-t { font: 500 .7rem/1.4 var(--text); letter-spacing: .26em; text-transform: uppercase; color: #8A6528; }
+.r-card .ev-h { font: 500 1.65rem/1.12 var(--serif); }
+.r-card .ev-d { font: italic 400 1rem/1.35 var(--serif); color: #6F5D45; }
+.r-card .ev-o { width: 3rem; height: 1px; background: linear-gradient(90deg, transparent, #B08432, transparent); margin-block: .1rem; }
+.caps-h { text-transform: uppercase; letter-spacing: .16em; font-size: clamp(1.9rem, 8.4vw, 2.7rem) !important; }
 /* ===== Scroll reveal: content eases in as it reaches the screen, and out again when you scroll back up ===== */
 .note-for-you[hidden], .ph-tag[hidden] { display: none; }
 .sr-on .sr { opacity: 0; transform: translateY(26px); filter: blur(4px);
@@ -329,6 +393,34 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     </div>
   </header>
 
+  <section class="sec pad" id="dateSec" aria-labelledby="h-date">
+    <div class="sec-in">
+      <h2 id="h-date">Save the Date</h2>
+      <div class="scroll" id="scroll">
+        <div class="sc-top" aria-hidden="true"><i class="knob"></i><span class="rod"></span><i class="knob"></i></div>
+        <div class="sc-sheet" id="scSheet">
+          <div class="sc-paper">
+            <p class="sc-wk" id="scWk"></p>
+            <p class="sc-day" id="scDay"></p>
+            <p class="sc-mon" id="scMon"></p>
+            <p class="sc-yr" id="scYr"></p>
+            <span class="sc-orn" aria-hidden="true"></span>
+            <p class="sc-place" id="scPlace"></p>
+          </div>
+        </div>
+        <div class="sc-roll" id="scRoll">
+          <span class="cyl" aria-hidden="true"></span><i class="cap l" aria-hidden="true"></i><i class="cap r" aria-hidden="true"></i>
+          <span class="ribbon" aria-hidden="true"></span>
+          <button class="pull" id="pull" type="button" aria-expanded="false" aria-label="Pull the rope to unroll the date">
+            <span class="cord"></span>
+            <svg class="tassel" viewBox="0 0 28 56" aria-hidden="true"><circle cx="14" cy="8" r="6" fill="#C9A24A" stroke="#8A6528" stroke-width="1"/><path d="M8 14h12l3 6H5z" fill="#B08432"/><g stroke="#B08432" stroke-width="2" stroke-linecap="round"><path d="M7 21l-2 30M10.5 21l-1 33M14 21v34M17.5 21l1 33M21 21l2 30"/></g></svg>
+          </button>
+        </div>
+      </div>
+      <p class="hint" id="pullHint">Pull the rope to unroll the date</p>
+    </div>
+  </section>
+
   <section class="sec pad" id="countSec" aria-labelledby="h-count">
     <div class="sec-in">
       <svg class="art" id="artHour" viewBox="0 0 140 160" aria-hidden="true"></svg>
@@ -351,11 +443,19 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     </div>
   </section>
 
-  <section class="sec pad" id="gallery" aria-labelledby="h-gal">
+  <section class="sec pad" id="story" aria-labelledby="h-gal">
     <div class="sec-in wide">
-      <h2 id="h-gal">Gallery</h2>
-      <p class="sub">A few of our favourite moments</p>
-      <ul class="gallery" id="galleryList"></ul>
+      <h2 id="h-gal" class="caps-h">Our Story</h2>
+      <p class="sub">Moments before the big day</p>
+      <div class="ring-host" id="storyRing" aria-roledescription="carousel" aria-label="Pre-wedding pictures"></div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="program" aria-labelledby="h-prog">
+    <div class="sec-in wide">
+      <h2 id="h-prog">Order of Events</h2>
+      <p class="sub">How the day will unfold</p>
+      <div class="ring-host prog" id="progRing" aria-roledescription="carousel" aria-label="Order of events"></div>
     </div>
   </section>
 
@@ -583,6 +683,16 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     events: [
       { h: "Wedding ceremony", t: "11:00 AM", venue: "St. Anthony Mary Claret Catholic Church", addr: "No. 1 Christian Ihedoro Street, Area A, New Owerri (World Bank Estate), Owerri, Imo State", map: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria" },
       { h: "Reception", t: "3:00 PM", venue: "GLO-RAN Hotel and Event Place", addr: "Plot H/1, Industrial Layout, by SUBEB Junction, off Port Harcourt Road, New Owerri, Owerri, Imo State", map: "GLO-RAN Hotel and Event Place, Plot H/1 Industrial Layout, SUBEB Junction, Port Harcourt Road, New Owerri, Owerri, Imo State, Nigeria" }
+    ],
+    programme: [                              /* order of events: times are placeholders until the couple confirms them */
+      { t: "10:30 AM", h: "Guests arrive", d: "Be seated and settle in" },
+      { t: "11:00 AM", h: "Wedding ceremony", d: "St. Anthony Mary Claret Catholic Church" },
+      { t: "1:00 PM", h: "Photographs", d: "With family and friends" },
+      { t: "3:00 PM", h: "Reception opens", d: "GLO-RAN Hotel and Event Place" },
+      { t: "4:00 PM", h: "Grand entrance", d: "Welcome the new couple" },
+      { t: "5:00 PM", h: "Dinner and cake", d: "Toasts and the cutting of the cake" },
+      { t: "6:30 PM", h: "First dance", d: "Then the floor is yours" },
+      { t: "7:00 PM", h: "Dancing and celebration", d: "Until the music stops" }
     ],
     dressLine: "The colours of the day are mint green, baby pink, baby blue, coffee brown and white. Please dress in these shades.",
     colours: [
@@ -820,6 +930,10 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     var dayNum = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, day: "numeric" });
     var monTxt = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, month: "short" });
     var wkTxt = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, weekday: "long" });
+    $("#scWk").textContent = wkTxt; $("#scDay").textContent = dayNum;
+    $("#scMon").textContent = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, month: "long" });
+    $("#scYr").textContent = ed.toLocaleDateString("en-GB", { timeZone: tz.timeZone, year: "numeric" });
+    $("#scPlace").textContent = "Owerri, Imo State";
     var evs = $("#events");
     CONFIG.events.forEach(function (e) {
       var li = document.createElement("li"); li.className = "event";
@@ -839,13 +953,6 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
       body.appendChild(h); body.appendChild(w); body.appendChild(wh); body.appendChild(a);
       li.appendChild(dt); li.appendChild(body); evs.appendChild(li);
     });
-    var gl = $("#galleryList"), gn = CONFIG.gallery.length ? CONFIG.gallery.length : 6;
-    for (var gi = 0; gi < gn; gi++) {
-      var gli = document.createElement("li");
-      if (CONFIG.gallery.length) { var im = document.createElement("img"); im.src = CONFIG.gallery[gi]; im.alt = "Photo of the couple"; im.loading = "lazy"; gli.appendChild(im); }
-      else { gli.style.setProperty("--g", PHOTO_BG[gi % PHOTO_BG.length]); var lb = document.createElement("span"); lb.className = "ph-label cap"; lb.textContent = "Photo"; gli.appendChild(lb); }
-      gl.appendChild(gli);
-    }
     if (CONFIG.coverPhoto) $("#cover").style.background = "url(" + JSON.stringify(CONFIG.coverPhoto) + ") center / cover no-repeat";
     else if (CONFIG.draftNotes) $("#phTag").hidden = false;
     var sw = $("#swatches");
@@ -1548,6 +1655,122 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
 
   /* ===== RSVP form ===== */
   var COUNTRIES = "Afghanistan:93;Albania:355;Algeria:213;American Samoa:1684;Andorra:376;Angola:244;Anguilla:1264;Antigua and Barbuda:1268;Argentina:54;Armenia:374;Aruba:297;Australia:61;Austria:43;Azerbaijan:994;Bahamas:1242;Bahrain:973;Bangladesh:880;Barbados:1246;Belarus:375;Belgium:32;Belize:501;Benin:229;Bermuda:1441;Bhutan:975;Bolivia:591;Bosnia and Herzegovina:387;Botswana:267;Brazil:55;British Virgin Islands:1284;Brunei:673;Bulgaria:359;Burkina Faso:226;Burundi:257;Cambodia:855;Cameroon:237;Canada:1;Cape Verde:238;Cayman Islands:1345;Central African Republic:236;Chad:235;Chile:56;China:86;Colombia:57;Comoros:269;Congo (Republic):242;Congo (DR):243;Cook Islands:682;Costa Rica:506;Côte d'Ivoire:225;Croatia:385;Cuba:53;Curaçao:599;Cyprus:357;Czechia:420;Denmark:45;Djibouti:253;Dominica:1767;Dominican Republic:1809;Ecuador:593;Egypt:20;El Salvador:503;Equatorial Guinea:240;Eritrea:291;Estonia:372;Eswatini:268;Ethiopia:251;Falkland Islands:500;Faroe Islands:298;Fiji:679;Finland:358;France:33;French Guiana:594;French Polynesia:689;Gabon:241;Gambia:220;Georgia:995;Germany:49;Ghana:233;Gibraltar:350;Greece:30;Greenland:299;Grenada:1473;Guadeloupe:590;Guam:1671;Guatemala:502;Guinea:224;Guinea-Bissau:245;Guyana:592;Haiti:509;Honduras:504;Hong Kong:852;Hungary:36;Iceland:354;India:91;Indonesia:62;Iran:98;Iraq:964;Ireland:353;Israel:972;Italy:39;Jamaica:1876;Japan:81;Jordan:962;Kazakhstan:7;Kenya:254;Kiribati:686;Kosovo:383;Kuwait:965;Kyrgyzstan:996;Laos:856;Latvia:371;Lebanon:961;Lesotho:266;Liberia:231;Libya:218;Liechtenstein:423;Lithuania:370;Luxembourg:352;Macau:853;Madagascar:261;Malawi:265;Malaysia:60;Maldives:960;Mali:223;Malta:356;Marshall Islands:692;Martinique:596;Mauritania:222;Mauritius:230;Mexico:52;Micronesia:691;Moldova:373;Monaco:377;Mongolia:976;Montenegro:382;Montserrat:1664;Morocco:212;Mozambique:258;Myanmar:95;Namibia:264;Nauru:674;Nepal:977;Netherlands:31;New Caledonia:687;New Zealand:64;Nicaragua:505;Niger:227;Nigeria:234;North Korea:850;North Macedonia:389;Norway:47;Oman:968;Pakistan:92;Palau:680;Palestine:970;Panama:507;Papua New Guinea:675;Paraguay:595;Peru:51;Philippines:63;Poland:48;Portugal:351;Puerto Rico:1787;Qatar:974;Réunion:262;Romania:40;Russia:7;Rwanda:250;Saint Kitts and Nevis:1869;Saint Lucia:1758;Saint Vincent and the Grenadines:1784;Samoa:685;San Marino:378;São Tomé and Príncipe:239;Saudi Arabia:966;Senegal:221;Serbia:381;Seychelles:248;Sierra Leone:232;Singapore:65;Sint Maarten:1721;Slovakia:421;Slovenia:386;Solomon Islands:677;Somalia:252;South Africa:27;South Korea:82;South Sudan:211;Spain:34;Sri Lanka:94;Sudan:249;Suriname:597;Sweden:46;Switzerland:41;Syria:963;Taiwan:886;Tajikistan:992;Tanzania:255;Thailand:66;Timor-Leste:670;Togo:228;Tonga:676;Trinidad and Tobago:1868;Tunisia:216;Turkey:90;Turkmenistan:993;Turks and Caicos Islands:1649;Tuvalu:688;Uganda:256;Ukraine:380;United Arab Emirates:971;United Kingdom:44;United States:1;Uruguay:598;Uzbekistan:998;US Virgin Islands:1340;Vanuatu:678;Vatican City:379;Venezuela:58;Vietnam:84;Yemen:967;Zambia:260;Zimbabwe:263";
+
+  /* ===== The date scroll: pull the rope and it unrolls ===== */
+  function initScroll() {
+    var sc = $("#scroll"), pull = $("#pull"), hint = $("#pullHint"), sec = $("#dateSec");
+    if (!sc || !pull) return;
+    var p = 0, open = false, raf = 0, drag = null;
+    function setP(v) { p = v; sc.style.setProperty("--p", v.toFixed(4)); }
+    function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+    function tween(to, ms) {
+      cancelAnimationFrame(raf);
+      var from = p, t0 = performance.now();
+      (function f(now) {
+        var k = Math.min(1, (now - t0) / ms);
+        setP(from + (to - from) * ease(k));
+        if (k < 1) raf = requestAnimationFrame(f);
+      })(t0);
+    }
+    function setOpen(o) {
+      open = o; sc.classList.toggle("open", o); pull.setAttribute("aria-expanded", o ? "true" : "false");
+      pull.setAttribute("aria-label", o ? "Pull the rope to roll the scroll up" : "Pull the rope to unroll the date");
+      hint.textContent = o ? "Pull the rope again to roll it up" : "Pull the rope to unroll the date";
+    }
+    function snap(o, ms) { setOpen(o); tween(o ? 1 : 0, ms || (o ? 1700 : 1100)); }
+    function springBack() { sc.style.setProperty("--dy", "0px"); }
+    pull.addEventListener("pointerdown", function (e) {
+      cancelAnimationFrame(raf);
+      drag = { y: e.clientY, p0: p, moved: 0 };
+      sc.classList.add("drag");
+      try { pull.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    pull.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dy = Math.max(0, e.clientY - drag.y); drag.moved = Math.max(drag.moved, dy);
+      sc.style.setProperty("--dy", Math.min(dy, 90) + "px");
+      if (!open) setP(Math.min(1, dy / 120));
+    });
+    function end(e) {
+      if (!drag) return;
+      var d = drag; drag = null; sc.classList.remove("drag"); springBack();
+      if (d.moved < 8) { snap(!open); return; }          /* a tap works too */
+      if (!open) snap(p > .3);
+      else snap(d.moved < 50);
+    }
+    pull.addEventListener("pointerup", end);
+    pull.addEventListener("pointercancel", end);
+    pull.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sc.style.setProperty("--dy", "40px"); setTimeout(springBack, 160); snap(!open); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var vis = en[0].isIntersecting;
+        sc.classList.toggle("arrive", vis);
+        if (!vis && open) { snap(false, 800); }
+      }, { threshold: 0.25 }).observe(sec);
+    } else sc.classList.add("arrive");
+  }
+
+  /* ===== Rotating slides (3D ring that turns by itself and can be swiped) ===== */
+  function makeRing(host, cards, dir) {
+    if (!host) return;
+    var wrap = mk("div", "ring-wrap"), ring = mk("div", "ring");
+    wrap.appendChild(ring); host.appendChild(wrap);
+    var n = cards.length, step = 360 / n, els = [];
+    var cw = parseFloat(getComputedStyle(wrap).getPropertyValue("--cw")) * 16 || 180;
+    var R = Math.round((cw / 2) / Math.tan(Math.PI / n) + 22);
+    cards.forEach(function (c, i) {
+      c.style.transform = "rotateY(" + (i * step) + "deg) translateZ(" + R + "px)";
+      c.setAttribute("role", "group"); c.setAttribute("aria-roledescription", "slide"); c.setAttribute("aria-label", (i + 1) + " of " + n);
+      ring.appendChild(c); els.push(c);
+    });
+    var angle = 0, vel = 0, auto = (dir || 1) * 10, dragging = false, lastX = 0, lastT = 0, running = false, front = -1, last = 0;
+    function paint() {
+      ring.style.transform = "translateZ(" + (-R) + "px) rotateY(" + angle + "deg)";
+      var f = ((Math.round(-angle / step) % n) + n) % n;
+      if (f !== front) { if (front >= 0) els[front].classList.remove("front"); els[f].classList.add("front"); front = f; }
+    }
+    function tick(now) {
+      if (!running) return;
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (!dragging) { vel += (auto - vel) * Math.min(1, dt * 1.6); angle += vel * dt; }
+      paint(); requestAnimationFrame(tick);
+    }
+    function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
+    function stop() { running = false; }
+    wrap.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; lastT = performance.now(); vel = 0; try { wrap.setPointerCapture(e.pointerId); } catch (x) {} });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var now = performance.now(), dx = e.clientX - lastX, dtm = Math.max(1, now - lastT);
+      angle += dx * .45; vel = (dx * .45) / (dtm / 1000); vel = Math.max(-240, Math.min(240, vel));
+      lastX = e.clientX; lastT = now; paint();
+    });
+    function up() { dragging = false; }
+    wrap.addEventListener("pointerup", up); wrap.addEventListener("pointercancel", up);
+    paint();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0 }).observe(wrap);
+    else start();
+  }
+  function initRings() {
+    var photos = CONFIG.gallery.length ? CONFIG.gallery.length : 6, pc = [];
+    for (var i = 0; i < photos; i++) {
+      var c = mk("div", "r-card photo");
+      if (CONFIG.gallery.length) { var im = new Image(); im.src = CONFIG.gallery[i]; im.alt = "Pre-wedding photo of the couple"; im.loading = "lazy"; im.decoding = "async"; c.appendChild(im); }
+      else { c.style.setProperty("--g", PHOTO_BG[i % PHOTO_BG.length]); c.appendChild(mk("span", "ph-label cap", "Photo")); }
+      pc.push(c);
+    }
+    makeRing($("#storyRing"), pc, 1);
+    var bands = CONFIG.colours.filter(function (x) { return x.c.toUpperCase() !== "#FFFFFF"; }).map(function (x) { return x.c; });
+    var ec = CONFIG.programme.map(function (e, i) {
+      var c = mk("div", "r-card ev"), b = mk("div", "band"), inn = mk("div", "ev-in");
+      b.style.setProperty("--bc", bands[i % bands.length]);
+      inn.appendChild(mk("p", "ev-t", e.t)); inn.appendChild(mk("span", "ev-o")); inn.appendChild(mk("h3", "ev-h", e.h)); inn.appendChild(mk("p", "ev-d", e.d));
+      c.appendChild(b); c.appendChild(inn); return c;
+    });
+    makeRing($("#progRing"), ec, -1);
+  }
+
   function initRsvp() {
     var form = $("#rsvpForm"), sel = $("#rCountry"), msg = $("#rMsg"), wa = $("#rWa"), btn = $("#rSend"), plus = $("#rPlus");
     var all = COUNTRIES.split(";").map(function (x) { var i = x.lastIndexOf(":"); return { n: x.slice(0, i), d: x.slice(i + 1) }; });
@@ -1605,6 +1828,8 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
   fillIllustrations();
   tick(); setInterval(tick, 1000);
   drawArt();
+  initScroll();
+  initRings();
   initRsvp();
   prepReveal();
   var resizeT;
