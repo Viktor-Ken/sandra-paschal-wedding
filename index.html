@@ -1732,7 +1732,8 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Enlarged view. Tap to close.");
     z.appendChild(c); document.body.appendChild(z);
     requestAnimationFrame(function () { requestAnimationFrame(function () { z.classList.add("on"); }); });
-    function close() { document.removeEventListener("keydown", key); z.classList.remove("on"); setTimeout(function () { if (z.parentNode) z.parentNode.removeChild(z); }, 380); }
+    var born = performance.now();
+    function close(e) { if (e && e.type === "click" && performance.now() - born < 600) return; document.removeEventListener("keydown", key); z.classList.remove("on"); setTimeout(function () { if (z.parentNode) z.parentNode.removeChild(z); }, 380); }
     function key(e) { if (e.key === "Escape") close(); }
     z.addEventListener("click", close); document.addEventListener("keydown", key);
   }
