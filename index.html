@@ -37,6 +37,7 @@
   --gold: #E3BE72; --btn-bg: #F6EBD2; --btn-fg: #2B2012; --card: rgba(255, 255, 255, 0.07); --fuchsia: #E3BE72; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html.locked, html.locked body { overflow: hidden; height: 100%; }
 body { background: var(--paper); color: var(--ink); font: 300 1rem/1.65 var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
@@ -1152,10 +1153,12 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     intro.classList.add("is-open");
     setTimeout(runReveal, 1700);   /* the page starts to appear as the doors part */
     setTimeout(function () {
-      intro.hidden = true; root.classList.remove("locked");
-      window.scrollTo(0, 0); drawArt();
-      $("#names").focus({ preventScroll: true });
+      intro.hidden = true; intro.style.display = "none"; root.classList.remove("locked");
+      try { window.scrollTo(0, 0); } catch (e) {}
+      try { drawArt(); } catch (e) {}
+      try { $("#names").focus({ preventScroll: true }); } catch (e) {}
     }, reduce ? 50 : 3000);
+    setTimeout(runReveal, 3200);   /* safety: make sure the page content is switched on even if the first call was missed */
     if (audio) audio.play().then(function () { playing = true; syncMusic(); }).catch(function () {});
   }
 
