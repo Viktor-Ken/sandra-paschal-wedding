@@ -250,6 +250,14 @@ main { padding-bottom: 2rem; }
 .ring-wrap { width: 100vw; margin-inline: calc(50% - 50vw); --cw: 11.2rem; --ch: 15rem; position: relative; height: calc(var(--ch) + 2.2rem); perspective: 1100px; perspective-origin: 50% 40%; touch-action: pan-y; cursor: grab; overflow: hidden; user-select: none; -webkit-user-select: none; }
 .ring-wrap:active { cursor: grabbing; }
 .ring-host.prog .ring-wrap { --cw: 13rem; --ch: 14rem; }
+.ring-host.dressH .ring-wrap { --cw: 14.5rem; --ch: 17rem; }
+.r-card.dress { display: grid; grid-template-rows: 1fr auto; background: linear-gradient(180deg, #FFFBF0, #F3E7C8); border: 1px solid rgba(176,132,50,.6); outline: 1px solid rgba(176,132,50,.35); outline-offset: -7px; color: #3A2C1D; }
+.r-card.dress svg { width: 100%; height: 100%; display: block; padding: 1.1rem .9rem 0; box-sizing: border-box; }
+.r-card.dress .cap-in { display: grid; justify-items: center; gap: .1rem; padding: 0 1rem 1.15rem; text-align: center; }
+.r-card.dress .dn { font: 500 1.5rem/1.15 var(--serif); }
+.r-card.dress .dl { font: 500 .66rem/1.4 var(--text); letter-spacing: .24em; text-transform: uppercase; color: #8A6528; }
+.zoom .r-card.dress { height: min(74vh, 30rem); }
+.zoom .dress .dn { font-size: 2rem; }
 .ring { position: absolute; left: 50%; top: 1rem; width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2); transform-style: preserve-3d; will-change: transform; }
 .r-card { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: .5; transition: opacity .5s ease; border: 1px solid var(--line); box-shadow: 0 10px 22px rgba(60,40,20,.2); background: var(--paper); }
 .r-card.front { opacity: 1; }
@@ -466,11 +474,10 @@ main { padding-bottom: 2rem; }
   <section class="sec pad" id="dress" aria-labelledby="h-dress">
     <div class="edge r" id="edgeD" aria-hidden="true"></div>
     <div class="sec-in">
-      <svg class="art" id="artOutfit" viewBox="0 0 180 160" aria-hidden="true"></svg>
       <h2 id="h-dress">Dress Code</h2>
       <p class="sub">Elegant and joyful</p>
       <p class="body" id="dressLine"></p>
-      <ul class="swatches" id="swatches"></ul>
+      <div class="ring-host dressH" id="dressRing" aria-roledescription="carousel" aria-label="Colours of the day on dress forms"></div>
     </div>
   </section>
 
@@ -851,7 +858,6 @@ main { padding-bottom: 2rem; }
       '<path d="M26 74 Q 90 -6 154 74 Z" fill="#E3C27A" stroke="#A97F2E" stroke-width="1.5"/><path d="M40 70 Q 90 6 140 70" fill="none" stroke="#FFF7E0" stroke-width="2"/><circle cx="90" cy="14" r="4" fill="#A97F2E"/>' +
       '<path d="M45 74 Q 90 112 135 74" fill="none" stroke="#C9A45C" stroke-width="1.5"/>' +
       leaf(44, 100, 20, 18, 5) + leaf(136, 104, 160, 18, 5) + leaf(90, 140, -90, 20, 5) + rose(48, 118, 11, "ivory") + rose(134, 122, 11, "blush") + rose(90, 100, 6, "champagne") + rose(34, 140, 8, "dusty") + rose(148, 142, 8, "ivory");
-    $("#artOutfit").innerHTML = '<path d="M60 22 q 0 -12 12 -12 q 12 0 12 10" fill="none" stroke="#C9A45C" stroke-width="2"/><path d="M26 34 L72 22 L118 34" fill="none" stroke="#C9A45C" stroke-width="2"/>' +
       '<path d="M50 38 C 56 60, 52 66, 46 74 C 36 100, 24 126, 18 148 L 82 148 C 76 126, 66 100, 62 74 C 58 66, 56 60, 62 38 Z" fill="#E4B7B6" stroke="#A8646C" stroke-width="1.5"/><path d="M50 38 L56 52 L62 38" fill="none" stroke="#A8646C" stroke-width="1.2"/><path d="M46 74 Q 54 80 62 74" fill="none" stroke="#A8646C" stroke-width="1.2"/>' +
       '<path d="M102 26 L168 26 L172 38 L176 150 L98 150 L98 38 Z" fill="#8A6347" stroke="#5A3B28" stroke-width="1.5"/><path d="M137 26 L137 150 M102 26 L124 74 L137 150 M172 26 L150 74 L137 150" fill="none" stroke="#5A3B28" stroke-width="1.2"/><circle cx="130" cy="102" r="2.6" fill="#C9A45C"/><circle cx="130" cy="122" r="2.6" fill="#C9A45C"/>' +
       rose(100, 140, 8, "ivory") + leaf(96, 148, 200, 16, 4);
@@ -913,13 +919,6 @@ main { padding-bottom: 2rem; }
     });
     if (CONFIG.coverPhoto) $("#cover").style.background = "url(" + JSON.stringify(CONFIG.coverPhoto) + ") center / cover no-repeat";
     else if (CONFIG.draftNotes) $("#phTag").hidden = false;
-    var sw = $("#swatches");
-    CONFIG.colours.forEach(function (c) {
-      var li = document.createElement("li"); li.className = "swatch";
-      var i = document.createElement("i"); i.style.background = c.c;
-      var s = document.createElement("span"); s.textContent = c.n;
-      li.appendChild(i); li.appendChild(s); sw.appendChild(li);
-    });
     if (guest && guest.name) { $("#dear").hidden = false; $("#dear").textContent = "Dear " + guest.name + ","; }
     if (guest && guest.note) {
       $("#note").hidden = false;
@@ -1684,6 +1683,53 @@ main { padding-bottom: 2rem; }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0 }).observe(wrap);
     else start();
   }
+
+  /* ===== Dress forms: a lady's gown and a gentleman's suit in each colour of the day ===== */
+  function shade(hex, amt) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function f(v) { return Math.max(0, Math.min(255, Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt))); }
+    return "#" + ((1 << 24) | (f(r) << 16) | (f(g) << 8) | f(b)).toString(16).slice(1);
+  }
+  function dressForms(c) {
+    var d = shade(c, -.16), dd = shade(c, -.3), ln = "rgba(70,50,35,.5)", skin = "#E2D2B2", st = 'stroke="' + ln + '" stroke-width=".9" stroke-linejoin="round"';
+    var halo = c.toUpperCase() === "#FFFFFF" ? "#E4D9BF" : c;
+    var gown =
+      '<g>' +
+        '<ellipse cx="55" cy="178" rx="26" ry="4.5" fill="#5A4332" opacity=".85"/>' +
+        '<path d="M48 80 L62 80 Q82 118 90 156 Q55 166 20 156 Q28 118 48 80Z" fill="' + c + '" ' + st + '/>' +
+        '<path d="M55 84 Q56 126 60 160 M48 86 Q42 126 34 158 M62 86 Q70 126 80 158" fill="none" stroke="' + d + '" stroke-width="1.1" opacity=".7"/>' +
+        '<path d="M41 37 Q55 31 69 37 L67 60 Q65 72 63 80 L47 80 Q45 72 43 60Z" fill="' + c + '" ' + st + '/>' +
+        '<path d="M46 79 L64 79 L63.5 85 L46.5 85Z" fill="' + dd + '" ' + st + '/>' +
+        '<path d="M48 34 Q55 49 62 34 Q55 31 48 34Z" fill="' + skin + '" ' + st + '/>' +
+        '<ellipse cx="55" cy="21" rx="5.5" ry="9" fill="' + skin + '" ' + st + '/>' +
+        '<rect x="52.5" y="28" width="5" height="7" fill="' + skin + '"/>' +
+      '</g>';
+    var suit =
+      '<g>' +
+        '<ellipse cx="55" cy="170" rx="28" ry="4.5" fill="#5A4332" opacity=".85"/>' +
+        '<path d="M34 100 L76 100 L74 166 L58 166 L55 116 L52 166 L36 166Z" fill="' + c + '" ' + st + '/>' +
+        '<path d="M36 40 Q55 31 74 40 L78 104 L32 104Z" fill="' + c + '" ' + st + '/>' +
+        '<path d="M36 40 Q28 44 27 64 L25 112 L36 113 L40 66Z M74 40 Q82 44 83 64 L85 112 L74 113 L70 66Z" fill="' + d + '" ' + st + '/>' +
+        '<path d="M47 33 L55 54 L63 33 L55 31Z" fill="#FBF7EC" ' + st + '/>' +
+        '<path d="M55 40 L52.5 46 L55 66 L57.5 46Z" fill="#C9A45C" ' + st + '/>' +
+        '<path d="M45 33 L55 70 L48 86 L42 54Z M65 33 L55 70 L62 86 L68 54Z" fill="' + dd + '" opacity=".9" ' + st + '/>' +
+        '<circle cx="55" cy="90" r="1.4" fill="' + ln + '"/>' +
+        '<ellipse cx="55" cy="21" rx="6" ry="9" fill="' + skin + '" ' + st + '/>' +
+      '</g>';
+    return '<svg viewBox="0 0 230 190" role="img" aria-hidden="true"><circle cx="115" cy="98" r="78" fill="' + halo + '" opacity=".4"/>' +
+      '<g transform="translate(2 0)">' + gown + '</g><g transform="translate(120 4)">' + suit + '</g></svg>';
+  }
+  function initDress() {
+    var host = $("#dressRing"); if (!host) return;
+    var cards = CONFIG.colours.map(function (col) {
+      var c = mk("div", "r-card dress"), cap = mk("div", "cap-in");
+      c.innerHTML = dressForms(col.c);
+      cap.appendChild(mk("p", "dn", col.n)); cap.appendChild(mk("p", "dl", "Colour of the day"));
+      c.appendChild(cap); return c;
+    });
+    makeRing(host, cards, 1);
+  }
+
   function initRings() {
     var bands = CONFIG.colours.filter(function (x) { return x.c.toUpperCase() !== "#FFFFFF"; }).map(function (x) { return x.c; });
     var ec = CONFIG.programme.map(function (e, i) {
@@ -1706,6 +1752,7 @@ main { padding-bottom: 2rem; }
   drawArt();
   initScroll();
   initRings();
+  initDress();
   prepReveal();
   var resizeT;
   window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(function () { drawArt(); if (!finished) setup(); }, 200); });
