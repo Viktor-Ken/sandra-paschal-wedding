@@ -273,6 +273,9 @@ main { padding-bottom: 2rem; }
 .zoom .ev-h { font-size: 2.4rem; }
 .zoom .ev-d { font-size: 1.3rem; }
 .zoom .ph-label { font-size: .8rem; }
+.story-text { max-width: 33rem; margin: 1.4rem auto 0; text-align: left; }
+.story-p { font: 400 1.12rem/1.75 var(--serif); color: var(--ink); margin: 0 0 1.15rem; }
+.story-p:last-child { font-style: italic; text-align: center; margin-top: 1.6rem; }
 .caps-h { text-transform: uppercase; letter-spacing: .16em; font-size: clamp(1.9rem, 8.4vw, 2.7rem) !important; }
 /* ===== Scroll reveal: content eases in as it reaches the screen, and out again when you scroll back up ===== */
 .note-for-you[hidden], .ph-tag[hidden] { display: none; }
@@ -455,10 +458,17 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
   </section>
 
   <section class="sec pad" id="story" aria-labelledby="h-gal">
-    <div class="sec-in wide">
-      <h2 id="h-gal" class="caps-h">Our Story</h2>
-      <p class="sub">Moments before the big day</p>
-      <div class="ring-host" id="storyRing" aria-roledescription="carousel" aria-label="Pre-wedding pictures"></div>
+    <div class="sec-in">
+      <h2 id="h-gal">Our Love Story</h2>
+      <p class="sub">Paschal &amp; Sandra ❤️</p>
+      <div class="story-text">
+        <p class="body story-p">Our story started on social media, although we still argue about where exactly we met. Sandra says Facebook, Paschal says Instagram. 😂 Apparently, even our meeting story needs two versions!</p>
+        <p class="body story-p">Paschal made the first move, and this man didn’t come to play. His opening declaration was that he wanted to marry Sandra. Meanwhile, Sandra was like, “Who be this one?” 😂 She genuinely thought he was joking.</p>
+        <p class="body story-p">We are two very different people: a stubborn first daughter and a calm last born. We disagreed, argued and fought more times than we can count. But somehow, no matter what happened, we always found our way back to each other.</p>
+        <p class="body story-p">Paschal fell first, Sandra took her time, but somehow, we kept choosing each other.</p>
+        <p class="body story-p">Looking back, it feels like we were ordained to find each other. What started as a random social media connection has become a love story we are excited to live out for the rest of our lives.</p>
+        <p class="body story-p">From online strangers and endless arguments to choosing forever. Who would have thought? ❤️</p>
+      </div>
     </div>
   </section>
 
@@ -683,27 +693,27 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     brideFull: "Sandra Nchekwube Ikemefuna",
     groomFull: "Paschal Nzubechi Okeke",
     initials: "",                             /* leave empty to use the first letter of each name */
-    dateISO: "2027-03-20T11:00:00+01:00",     /* ceremony start, Nigerian time */
+    dateISO: "2027-03-20T10:00:00+01:00",     /* ceremony start, Nigerian time */
     dateLabel: "March 20, 2027",
     city: "New Owerri (World Bank Estate), Owerri, Imo State, Nigeria",
     venue: "St. Anthony Mary Claret Catholic Church",
     mapQuery: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria",
-    timeLabel: "11:00 AM",
+    timeLabel: "10:00 AM",
     coverPhoto: "",                           /* address of the couple's cover photo; leave empty for the placeholder */
     gallery: [],                              /* list of photo addresses, e.g. ["a.jpg", "b.jpg"]; leave empty for placeholders */
     events: [
-      { h: "Wedding ceremony", t: "11:00 AM", venue: "St. Anthony Mary Claret Catholic Church", addr: "No. 1 Christian Ihedoro Street, Area A, New Owerri (World Bank Estate), Owerri, Imo State", map: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria" },
-      { h: "Reception", t: "3:00 PM", venue: "GLO-RAN Hotel and Event Place", addr: "Plot H/1, Industrial Layout, by SUBEB Junction, off Port Harcourt Road, New Owerri, Owerri, Imo State", map: "GLO-RAN Hotel and Event Place, Plot H/1 Industrial Layout, SUBEB Junction, Port Harcourt Road, New Owerri, Owerri, Imo State, Nigeria" }
+      { h: "Wedding ceremony", t: "10:00 AM", venue: "St. Anthony Mary Claret Catholic Church", addr: "No. 1 Christian Ihedoro Street, Area A, New Owerri (World Bank Estate), Owerri, Imo State", map: "St Anthony Mary Claret Catholic Church, Christian Ihedoro Street, Area A, New Owerri, Owerri, Imo State, Nigeria" },
+      { h: "Reception", t: "12:00 PM", venue: "GLO-RAN Hotel and Event Place", addr: "Plot H/1, Industrial Layout, by SUBEB Junction, off Port Harcourt Road, New Owerri, Owerri, Imo State", map: "GLO-RAN Hotel and Event Place, Plot H/1 Industrial Layout, SUBEB Junction, Port Harcourt Road, New Owerri, Owerri, Imo State, Nigeria" }
     ],
     programme: [                              /* order of events: times are placeholders until the couple confirms them */
-      { t: "10:30 AM", h: "Guests arrive", d: "Be seated and settle in" },
-      { t: "11:00 AM", h: "Wedding ceremony", d: "St. Anthony Mary Claret Catholic Church" },
-      { t: "1:00 PM", h: "Photographs", d: "With family and friends" },
-      { t: "3:00 PM", h: "Reception opens", d: "GLO-RAN Hotel and Event Place" },
-      { t: "4:00 PM", h: "Grand entrance", d: "Welcome the new couple" },
-      { t: "5:00 PM", h: "Dinner and cake", d: "Toasts and the cutting of the cake" },
-      { t: "6:30 PM", h: "First dance", d: "Then the floor is yours" },
-      { t: "7:00 PM", h: "Dancing and celebration", d: "Until the music stops" }
+      { t: "9:30 AM", h: "Guests arrive", d: "Be seated and settle in" },
+      { t: "10:00 AM", h: "Wedding ceremony", d: "St. Anthony Mary Claret Catholic Church" },
+      { t: "11:15 AM", h: "Photographs", d: "With family and friends" },
+      { t: "12:00 PM", h: "Reception opens", d: "GLO-RAN Hotel and Event Place" },
+      { t: "1:00 PM", h: "Grand entrance", d: "Welcome the new couple" },
+      { t: "2:00 PM", h: "Dinner and cake", d: "Toasts and the cutting of the cake" },
+      { t: "3:30 PM", h: "First dance", d: "Then the floor is yours" },
+      { t: "4:00 PM", h: "Dancing and celebration", d: "Until the music stops" }
     ],
     dressLine: "The colours of the day are mint green, baby pink, baby blue, coffee brown and white. Please dress in these shades.",
     colours: [
@@ -1782,14 +1792,6 @@ fieldset.field legend { font-weight: 500; font-size: .95rem; padding: 0; margin-
     else start();
   }
   function initRings() {
-    var photos = CONFIG.gallery.length ? CONFIG.gallery.length : 6, pc = [];
-    for (var i = 0; i < photos; i++) {
-      var c = mk("div", "r-card photo");
-      if (CONFIG.gallery.length) { var im = new Image(); im.src = CONFIG.gallery[i]; im.alt = "Pre-wedding photo of the couple"; im.loading = "lazy"; im.decoding = "async"; c.appendChild(im); }
-      else { c.style.setProperty("--g", PHOTO_BG[i % PHOTO_BG.length]); c.appendChild(mk("span", "ph-label cap", "Photo")); }
-      pc.push(c);
-    }
-    makeRing($("#storyRing"), pc, 1);
     var bands = CONFIG.colours.filter(function (x) { return x.c.toUpperCase() !== "#FFFFFF"; }).map(function (x) { return x.c; });
     var ec = CONFIG.programme.map(function (e, i) {
       var c = mk("div", "r-card ev"), b = mk("div", "band"), inn = mk("div", "ev-in");
